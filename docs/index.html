@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簡報配色</title>
+<meta name="claude:search" content="A style card for a minimalist slide system with four switchable themes: a formal academic theme (朱墨本) shown on a paper report about naps and memory, an interactive teaching theme (冰淇淋) shown on a chart-reading workshop, and a purple iris theme (鳶尾花) shown on a lay talk about traffic jams, and a cyanotype theme (藍曬) shown on a public talk about finding exoplanets by the light they block. Each theme has a talk direction, a design report, its swatches, twelve sample slides in its own layout, and short usage notes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@300;400;600;700;800&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+/* VOICE: a quiet proof book; the sample slides carry each theme's character
+   IDEA: one tab per theme: direction, design report, swatches, then a twelve-slide talk
+   PICTURE: the twelve slides, drawn on each theme's real ground
+   COLOUR and TYPE: neutral chrome; Inter, Noto Sans TC and Noto Serif TC, the slide fonts
+   LAYOUT: tabs, report, swatches, slides, notes */
+:root{color-scheme:light dark;--bg:light-dark(#F3F2EF,#171716);--panel:light-dark(#FFFFFF,#222220);--ink:light-dark(#1A1A18,#ECECE8);--muted:light-dark(#5E5E58,#A3A39C);--line:light-dark(#DEDED8,#3A3A37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Inter","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:40px max(16px,4vw) 64px;display:flex;flex-direction:column;gap:30px}
+h1{font-size:32px;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:19px;margin:0 0 12px}
+.sub{color:var(--muted);margin:6px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button[aria-pressed=true]{border-color:var(--ink)}
+.tabs i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.tabs button:focus-visible,.hex button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.report{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 32px}
+.report h3{font-size:15px;margin:0 0 6px}
+.report p{margin:0 0 8px;font-size:14px}
+.report b{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.sw{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.chip{height:62px;display:flex;align-items:flex-end;padding:8px 10px;font-size:12px;font-weight:600}
+.meta{padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.hex{font-family:ui-monospace,Menlo,monospace;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hex button{font:inherit;font-size:11px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.use{font-size:12.5px;color:var(--muted)}
+.cr{font-size:12px;font-family:ui-monospace,Menlo,monospace;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin:-6px 0 10px}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
+.cap{font-size:13px;color:var(--muted);margin:0 0 6px}
+.slide{aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden;container-type:inline-size;line-height:1.5}
+.slide>*{font-size:2.083cqw}
+.slide p{margin:0}.slide svg{display:block}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.rules ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>簡報配色</h1>
+    <p class="sub">簡報 skill 的四套主題。每套都照同一個流程做：先定報告方向，再寫設計報告、替顏色找來歷，最後排成一場完整的示範。朱墨本與冰淇淋的題目和數字是虛構的示意；鳶尾花與藍曬的事實出自所列的研究與統計。</p>
+  </header>
+  <div class="tabs" id="tabs" role="group" aria-label="選擇主題"></div>
+  <section><h2>報告方向與設計報告</h2><div class="report" id="report"></div></section>
+  <section><h2>配色</h2><div class="grid" id="sw"></div></section>
+  <section><h2>整場示範</h2><p class="note" id="talk"></p><div class="slides" id="slides"></div></section>
+  <section class="rules"><h2>這套主題的手感</h2><ul id="rules"></ul></section>
+</div>
+<script>
+{
+const T={
+ academic:{name:"朱墨本",dot:"#B53A22",bg:"#F7F5EF",text:"#22201C",sec:"#5A564F",rule:"#DAD6CC",edge:"#8E8A82",key:"#B53A22",a:"#3B5A70",b:"#8B5A36",c:"#6E6A63",aw:"#CFDCE4",bw:"#F2E6D3",bl:"#B3875F",cw:"#DEDBD4",
+  talk:"論文報告：〈午睡與記憶〉，認知心理學討論課，15 分鐘。「朱墨本」取自明末的朱墨套印本：黑字是書，朱字是評點。",
+  report:[["報告方向",["<b>整場回答</b>：午睡能不能幫我們記住剛學的東西？睡多久有差嗎？","<b>帶走的一句</b>：午睡提高一週後的記憶；深睡是最可能的原因，但這個設計還分不開深睡和睡得久。","<b>詳略</b>：正式報告的密度；一張設計圖、一張結果圖、一張散點圖、一個機制、一個真正的邊界。"]],
+   ["設計報告",["<b>感覺</b>：一本被認真讀過的書。安靜、確定，有人在要緊處落了一筆。","<b>顏色的來歷</b>：墨是字；朱是讀者的圈點，也是書畫上的朱砂印；花青與赭石來自淺絳山水，水墨之上略施淡彩。","<b>顏色的聲音</b>：朱是全場唯一飽和的顏色，像一方印，只落在證據與站得住的結論上。圖形用淺絳的做法：細墨線加淡彩，所以頁面不會被深色色塊壓住。"]],
+   ["字與節奏",["<b>字</b>：封面用明體；內頁標題是名詞或斷言，黑體、標準字級，小聲地說。","<b>紙</b>：底色是帶一點暖的竹紙色，正文是帶溫度的墨，不是死黑。","<b>疏密</b>：內容在標題下方的空間裡上下置中；滿或空由內容決定。"]]],
+  sw:[["紙","bg","底色"],["墨","text","正文"],["朱","key","像一方印：全場唯一飽和的顏色"],["花青","a","第一組的線與字"],["花青淡彩","aw","第一組的填色，配花青細線"],["赭石","b","第二組的字"],["淡赭（線）","bl","第二組圖形的細線"],["淡赭（填色）","bw","第二組的填色：淺絳的淡赭，不是深棕"],["墨灰","c","第三組，只在圖表裡"]],
+  rules:["圖形用淺絳的做法：細線加淡彩；只有朱是實心飽和的顏色。","標題是名詞或斷言，字級克制；主角是內文、圖、表、式子。","對比靠位置與一條細直線；需要分組時才用花青與赭石。","一頁最多一處朱；很多頁一處都沒有，這是對的。"]},
+ icecream:{name:"冰淇淋",dot:"#D96E7E",bg:"#FAF8F3",text:"#3B2A25",sec:"#6E5A52",rule:"#E4DACA",edge:"#B5A796",key:"#B23B53",kf:"#D96E7E",a:"#F3E8CC",b:"#8E5F43",c:"#4A4542",
+  talk:"工作坊：〈讀圖表不被騙〉，給大學生，40 分鐘，中間兩次練習。",
+  report:[["報告方向",["<b>整場回答</b>：一張圖要怎麼看，才不會被它騙？","<b>帶走的一句</b>：看圖先找零在哪裡、單位是什麼、比的是什麼。","<b>詳略</b>：三個問題就是三站；每一問開始時回到同一頁的三個問題，走過的退淡。"]],
+   ["設計報告",["<b>感覺</b>：輕鬆、一起動手；活潑來自先看錯、再看對的揭曉節奏。","<b>主角</b>：每一頁的那一個問題，或那一個答案。","<b>顏色的聲音</b>：草莓紅只亮在答案上，封面最高那一根是唯一的例外。比兩樣東西的圖用巧克力色（焙茶）與香草（奶油色加細邊），一組資料只用巧克力色；和答案的草莓紅合起來，正好是一盒拿坡里冰淇淋。"]],
+   ["字與節奏",["<b>字</b>：粗黑體 800，比另外兩套更大、更直接，讓後排也看得到問題。","<b>形狀</b>：冰淇淋不出現在畫面上；它住在牛奶白的底、口味的顏色和圓角裡。封面是一張截斷了縱軸、看起來在暴漲的小圖：它屬於讀圖這個內容，講完後可以回頭問聽眾它哪裡騙人。","<b>時間</b>：第一問最長（暖身、案例、概念、刻度、練習、揭曉），第二、三問各一個例子，第二個練習在後段；最後回到封面那張圖，用三個問題問出它缺了什麼。"]]],
+  sw:[["底：牛奶白","bg","比香草白"],["正文：深可可","text",""],["草莓（字）","key","答案的字"],["草莓（填色）","kf","答案的長條：冰淇淋的粉，不是水果的紅"],["巧克力","b","圖表的一般資料"],["香草","a","第二組，也是三個問題那幾頁的底；當填色時加巧克力細邊"]],
+  rules:["拿坡里的三個口味各有角色：巧克力是資料，香草是第二組與分節頁的底，草莓只給答案。","問題用大字，占據畫面；指示與時間寫進講稿。","不用按鈕、圓點、卡片框；用字與留白分組。","活潑來自揭曉的節奏與字重，不是顏色與形狀的數量。"]},
+ iris:{name:"鳶尾花",dot:"#9479D6",bg:"#FFFFFF",text:"#221B45",sec:"#5F5A82",rule:"#E4E2EE",edge:"#A9A6C6",key:"#4B2A8C",a:"#6E8C84",b:"#9479D6",c:"#6F7FC0",g:"#E9B10E",
+  talk:"科普分享：〈塞車從哪裡來〉，給一般聽眾，15 分鐘。事實出自杉山等人 2008 年的環形跑道實驗、塞車波速的文獻，與 Stern 等人 2018 年的自駕車實驗。",
+  report:[["報告方向",["<b>整場回答</b>：沒有車禍、沒有路口，為什麼還會塞車？","<b>帶走的一句</b>：塞車常常是一個往後走的波；一台開得平順的車，就能把它吸收。","<b>詳略</b>：三件事，各配一個數字或一張圖；細節留給講稿。"]],
+   ["設計報告",["<b>感覺</b>：早晨的光，安靜、柔軟，一眼看見全貌。","<b>顏色的來歷</b>：鳶尾花本身：深紫的垂瓣、淡紫的花瓣、灰綠的葉，還有垂瓣上那一小撮黃色的鬚，替蜜蜂指路。","<b>顏色的聲音</b>：深紫是唯一的主聲；黃色只是一個很小的圓點，像花鬚一樣替眼睛指路：路線圖上的「這一站」和大數字下的短線。不再畫花瓣箭頭，花的意象住在顏色和柔軟的明體裡。"]],
+   ["字與節奏",["<b>字</b>：明體。細字的長句配粗字的關鍵詞。","<b>首尾</b>：封面一圈極淡的車，是第一站實驗的那一圈；結語時它回來。","<b>時間</b>：先埋「22」，最後是「1」；三站的路線圖每次同一張、同一個位置。"]]],
+  sw:[["底：白","bg",""],["正文：深鳶尾靛","text",""],["重點：深鳶尾紫","key","每頁一個主角"],["淡紫花瓣","b","一般的圖形"],["灰綠葉","a","需要第二組時"],["花鬚黃","g","只當指路的小圓點與短線"]],
+  rules:["置中給封面、大數字、引言與結語；其他頁不對稱。","明體的細與粗撐出優雅，不靠顏色。","圖只用一層：細線、白心圓點、底線與文字。","花鬚黃只是一個指路的小點，不畫成任何形狀。"]},
+ cyano:{name:"藍曬",dot:"#1D4682",bg:"#1D4682",paper:"#F3F0E7",text:"#D9E2EE",sec:"#A3B8D4",ghost:"#6384B3",rule:"#3A6098",key:"#F3F0E7",
+  talk:"公開講座：〈看見擋住光的東西〉，給一般聽眾，在暗下來的講堂，15 分鐘。事實出自 NASA 2025 年的系外行星統計與凌日法的基本數字。",
+  report:[["報告方向",["<b>整場回答</b>：看不見的行星，要怎麼找到？","<b>帶走的一句</b>：我們看見它們，是因為它們擋住了光。","<b>詳略</b>：一條光的曲線上的三件事：暗了、暗多少、多久一次；再誠實說出這個方法看不到什麼。"]],
+   ["設計報告",["<b>感覺</b>：暗下來的講堂裡，一張曬在陽光下的藍紙。安靜，專注，只有被擋住的地方是白的。","<b>顏色的來歷</b>：藍曬（cyanotype）。赫歇爾 1842 年發明，阿特金斯 1843 年用它印出第一本以照片為插圖的書：把海藻放在塗過藥水的紙上曬太陽，照到光的地方變成普魯士藍，被海藻擋住的地方留下紙的白。","<b>顏色的聲音</b>：沒有第二個顏色。只有曝光的深淺：紙白是最強的一聲，半曝光的淡藍是次要，退淡就是讓它更接近藍底。這套和題目押韻，但不畫題目：行星也是因為擋住了光才被看見。"]],
+   ["字與節奏",["<b>字</b>：標題用明體，像十九世紀的科學書；細小的說明用細黑體，讓暗場的後排也讀得清。","<b>邊</b>：藍色不到頁緣，四周留一圈紙，邊是刷子刷出來的不平整：這是藍曬的真跡，不是裝飾，而且每一頁都一樣。","<b>時間</b>：先埋「一百億倍」，地圖是一條有兩個凹陷的光曲線，每次同一張；結語時封面那顆星回來，缺口已經走到另一邊。"]]],
+  sw:[["底：普魯士藍","bg","照到光的地方"],["紙白","paper","被擋住的地方；唯一的強調"],["淡藍（正文）","text","細字正文"],["半曝光","sec","次要說明、頁碼"],["退淡","ghost","地圖上沒輪到的站、圖的框"]],
+  rules:["只有一個顏色的深淺：強調是紙白，退淡是更接近藍底；不加第二個色相。","圖都是一條白線或一塊白：曲線、圓盤、點，像被擋住的光留下的形狀。","四周留一圈紙、刷痕的邊，每頁都一樣；不在內容裡畫藍曬或植物。","暗場用：字比亮底的主題大一級、細字不低於正文字級。"]}
+};
+
+const SANS="'Noto Sans TC','Inter',sans-serif",SERIF="'Noto Serif TC','Noto Serif',serif";
+const F=`font-family="${SANS}"`;
+const SL=(t,inner,pn,step)=>`<div class="slide" style="background:${t.bg};color:${t.text};font-family:${SANS}">${inner}${step?`<p style="position:absolute;right:6%;top:6%;font-size:1.5cqw;font-weight:700;color:${t.sec}">${step}</p>`:""}${pn?`<p style="position:absolute;right:6%;bottom:5%;font-size:1.3cqw;color:${t.sec}">${pn}</p>`:""}</div>`;
+const PAD=(inner,gap=".9em")=>`<div style="position:absolute;inset:0;padding:6.5% 7% 8%;display:flex;flex-direction:column;gap:${gap}">${inner}</div>`;
+const ARW=(t,w)=>`<svg viewBox="16 12 132 56" style="width:${w};height:auto;display:inline-block;vertical-align:middle" aria-hidden="true"><path d="M22 22 C60 15 102 24 142 40 C102 56 60 65 22 58 C38 50 44 45 44 40 C44 35 38 30 22 22 Z" fill="none" stroke="${t.g}" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 29 C70 26 102 31 128 40 C102 49 70 54 40 51" fill="none" stroke="${t.g}" stroke-width="1.2" opacity=".7"/><path d="M54 40 C80 39.5 108 39.5 134 40" fill="none" stroke="${t.g}" stroke-width="1.3"/><path d="M56 35 C78 33.5 98 34.5 116 36.5 M56 45 C78 46.5 98 45.5 116 43.5" fill="none" stroke="${t.g}" stroke-width="1" opacity=".75"/><path d="M50 40 h6 M60 40 h5 M69 40 h4 M77 40 h3" stroke="#C98E00" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+function academic(t){
+ const H=s=>`<p style="font-size:1.6em;font-weight:700;line-height:1.3">${s}</p>`;
+ const PG=(title,body,pn,gap=".9em")=>SL(t,`<div style="position:absolute;inset:0;padding:6.5% 7% 8%;display:flex;flex-direction:column">${H(title)}<div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:${gap};padding-bottom:3%;font-size:1.15em">${body}</div></div>`,pn);
+ const two=(L,R)=>`<div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:5%">${[L,null,R].map(c=>c?`<div style="display:flex;flex-direction:column;gap:.5em"><p><b>${c[0]}</b></p>${c.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:`<div style="background:${t.rule}"></div>`).join("")}</div>`;
+ const PARTS=[["01","研究缺口","午睡研究只測到當天"],["02","方法","三組，只差午睡長短"],["03","結果","一週後的保留"],["04","討論","機制，與分不開的兩件事"]];
+ const outline=(cur,pn,first)=>PG("報告大綱",`<div style="display:grid;grid-template-columns:auto auto 1fr;gap:1em 1.4em;align-items:baseline">${PARTS.map(([n,a,b],i)=>{const on=i===cur,st=(!on&&!first)?"opacity:.3;":"";return `<p style="${st}color:${on?t.text:t.sec};font-variant-numeric:tabular-nums;${on?"font-weight:700":""}">${n}</p><p style="${st}">${on?`<b>${a}</b>`:a}</p><p style="${st}color:${t.sec}">${b}</p>`}).join("")}</div>`,pn);
+ const PTS=[[48.2,70.9],[46.5,67.9],[49.6,80.7],[49.4,76.2],[46.3,81.8],[46.6,77.2],[48.9,76.4],[47.5,82.7],[50.2,67.3],[48.7,82.4],[52.6,61.4],[48.0,73.4],[47.0,72.8],[51.5,73.3],[47.2,89.9],[48.5,85.0],[49.7,75.7],[47.4,77.4],[50.6,85.7],[50.0,75.1],[49.1,83.6],[50.7,63.2],[47.7,88.5],[51.9,83.6],[50.9,84.6],[46.8,53.8],[48.8,78.4],[49.3,83.8],[46.3,86.2],[49.9,92.1],[98.4,82.6],[67.5,76.1],[88.5,58.8],[82.9,84.0],[82.1,69.3],[75.3,59.6],[96.5,76.9],[102.2,49.3],[76.3,63.7],[86.8,68.1],[53.6,69.9],[88.8,60.5],[85.8,65.8],[104.9,53.0],[95.5,71.2],[65.9,74.4],[71.5,60.1],[87.0,66.5],[51.5,81.3],[75.6,60.2],[59.5,58.5],[56.7,76.4],[53.5,85.5],[92.5,66.9],[57.4,73.5],[63.9,73.7],[71.7,56.7],[98.2,74.0],[54.7,61.2],[75.0,80.5],[178.7,43.9],[179.6,51.1],[137.1,32.0],[213.5,36.8],[131.2,60.3],[131.9,56.0],[152.2,53.4],[145.6,53.2],[171.1,72.7],[129.8,59.9],[122.2,47.7],[144.0,63.5],[136.8,54.8],[174.5,38.6],[125.9,48.4],[248.0,20.1],[210.6,56.1],[143.6,56.2],[158.5,53.3],[172.2,42.0],[174.6,37.3],[139.9,78.0],[244.4,24.5],[265.1,43.7],[189.3,38.3],[191.8,57.6],[134.6,53.0],[136.9,43.3],[171.5,49.2],[160.3,48.1]];
+ return [
+ ["封面：明體的名詞標題",SL(t,`<div style="position:absolute;left:7%;right:18%;top:30%"><p style="font-family:${SERIF};font-size:2.5em;font-weight:700;line-height:1.35">午睡中的深睡<br>與一週後的字詞記憶</p><p style="margin-top:2.2em"><b>王小明</b>　認知心理學討論課</p></div>`)],
+ ["大綱：第一次出現就是同一套做法：這一段留著，其他退淡",outline(0,2)],
+ ["研究缺口：已知與未知，靠位置分開",PG("研究缺口",two(["已知","整夜睡眠 → 字詞保留增加","保留量 ∝ 深睡時間"],["未知","午睡的效果：多半只測當天","一週後？"]),3)],
+ ["研究問題：「一週後」是這場報告的鑰匙，用磚紅埋下",PG("研究問題",`<div style="display:grid;grid-template-columns:auto 1fr;gap:1em 1.4em">${[["RQ1",`午睡是否提高<span style="color:${t.key};font-weight:700">一週後</span>的字詞保留？`],["RQ2","短睡（20 分鐘）與長睡（60 分鐘）是否不同？"]].map(([a,b])=>`<p style="font-weight:700">${a}</p><p>${b}</p>`).join("")}</div>`,4)],
+ ["回到大綱：方法",outline(1,5)],
+ ["方法：一張圖說完設計。三組同一天，只差午睡那一段；深睡用另一個顏色",PG("三組，只差午睡長短",`<svg viewBox="0 0 330 132" style="width:100%"><g ${F}>${[["13:00",70],["13:30",106],["14:30",178],["測驗",214]].map(([l,x])=>`<text x="${x}" y="14" font-size="9" text-anchor="middle" fill="${t.sec}">${l}</text>`).join("")}<text x="292" y="14" font-size="9" text-anchor="middle" fill="${t.key}" font-weight="700">一週後</text>${[["不睡",36,0,0],["短睡",72,24,4],["長睡",108,72,14]].map(([l,y,sl,sws])=>`<text x="8" y="${y+5}" font-size="10" font-weight="700" fill="${t.text}">${l}</text><rect x="70" y="${y-8}" width="36" height="16" fill="${t.rule}"/><text x="88" y="${y+3.5}" font-size="8" text-anchor="middle" fill="${t.text}">學習</text><rect x="106" y="${y-8}" width="72" height="16" fill="none" stroke="${t.edge}" stroke-width=".8" stroke-dasharray="2 2"/>${sl?`<rect x="106" y="${y-8}" width="${sl}" height="16" fill="${t.aw}" stroke="${t.a}" stroke-width=".9"/><rect x="${106+sl/2-sws*1.2/2}" y="${y-8}" width="${sws*1.2}" height="16" fill="${t.bw}" stroke="${t.bl}" stroke-width=".9"/>`:`<text x="142" y="${y+3.5}" font-size="8" text-anchor="middle" fill="${t.sec}">閉眼休息</text>`}<path d="M214 ${y-9} V${y+9}" stroke="${t.text}" stroke-width="1.4"/><path d="M226 ${y} H260" stroke="${t.rule}" stroke-width="1" stroke-dasharray="1.5 2.5"/><circle cx="292" cy="${y}" r="4.5" fill="${t.key}"/>`).join("")}<rect x="106" y="121" width="9" height="7" fill="${t.aw}" stroke="${t.a}" stroke-width=".8"/><text x="118" y="127.5" font-size="8.5" fill="${t.sec}">睡眠</text><rect x="140" y="121" width="9" height="7" fill="${t.bw}" stroke="${t.bl}" stroke-width=".8"/><text x="152" y="127.5" font-size="8.5" fill="${t.sec}">其中的深睡</text></g></svg><p style="color:${t.sec}">每組 30 人・隨機分派　｜　多導睡眠圖　｜　一週後測驗，事先不預告</p>`,6,"1em")],
+ ["回到大綱：結果",outline(2,7)],
+ ["結果一（主角）：一張圖占滿舞台，只有一根長條是磚紅",SL(t,`<div style="position:absolute;inset:0;padding:6.5% 7% 8%;display:flex;flex-direction:column">${H("長睡組一週後記得最多")}<div style="flex:1;display:grid;grid-template-columns:1fr 32%;gap:4%;align-items:end;min-height:0;font-size:1.15em"><svg viewBox="0 0 230 128" style="width:100%;max-height:100%"><g ${F}><path d="M8 106 H224" stroke="${t.text}" stroke-width="1"/>${[["不睡",41,0],["短睡 20 分",48,0],["長睡 60 分",63,1]].map(([l,v,k],i)=>{const x=24+i*70,h=v*1.4,y=106-h;return `<rect x="${x}" y="${y}" width="44" height="${h}" ${k?`fill="${t.key}"`:`fill="${t.aw}" stroke="${t.a}" stroke-width="1"`}/><text x="${x+22}" y="${y-9}" font-size="12" font-weight="700" text-anchor="middle" fill="${k?t.key:t.text}">${v}%</text><text x="${x+22}" y="120" font-size="10" text-anchor="middle" fill="${t.sec}">${l}</text>`}).join("")}</g></svg><div style="display:flex;flex-direction:column;gap:1.2em;padding-bottom:12%"><p>RQ1　<b>是</b><br><span style="color:${t.sec}">長睡 − 不睡 = 22 個百分點</span></p><p>RQ2　<b>不同</b><br><span style="color:${t.sec}">短睡 ≈ 不睡</span></p></div></div></div>`,8)],
+ ["結果二：每個人一個點，深睡越多記得越多；斜率就是重點",PG("深睡越多，記得越多",`<svg viewBox="-6 0 316 140" style="width:84%;align-self:center"><g ${F}><path d="M46 118 H304 M46 118 V10" stroke="${t.text}" stroke-width="1"/>${[0,10,20,30].map(v=>`<text x="${46+v/30*254}" y="130" font-size="8.5" text-anchor="middle" fill="${t.sec}">${v}</text>`).join("")}${[30,50,70,90].map(v=>`<text x="40" y="${118-(v-10)/80*104+3}" font-size="8.5" text-anchor="end" fill="${t.sec}">${v}</text>`).join("")}${PTS.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${t.aw}" stroke="${t.a}" stroke-width=".8"/>`).join("")}<path d="M46 76.8 L283.1 23.6" stroke="${t.key}" stroke-width="2.2"/><text x="175" y="139" font-size="9" text-anchor="middle" fill="${t.sec}">午睡中的深睡（分鐘）</text><text x="8" y="64" font-size="9" text-anchor="middle" fill="${t.sec}" transform="rotate(-90 8 64)">一週後保留率（%）</text></g></svg><p style="text-align:center">深睡 +10 分鐘　→　保留率 +<b style="color:${t.key}">15</b> 個百分點　<span style="color:${t.sec}">（<i>r</i> = .79）</span></p>`,9,".6em")],
+ ["回到大綱：討論",outline(3,10)],
+ ["討論一：為什麼是深睡",PG("深睡中的記憶重播",`<svg viewBox="0 0 320 92" style="width:100%"><g ${F}><rect x="10" y="22" width="80" height="34" fill="${t.bg}" stroke="${t.text}" stroke-width="1.2"/><text x="50" y="43" font-size="10" font-weight="700" text-anchor="middle" fill="${t.text}">海馬迴</text><rect x="230" y="22" width="80" height="34" fill="${t.bg}" stroke="${t.text}" stroke-width="1.2"/><text x="270" y="43" font-size="10" font-weight="700" text-anchor="middle" fill="${t.text}">新皮質</text><path d="M90 39 H228" stroke="${t.key}" stroke-width="2.4"/><path d="M220 34 L228 39 L220 44" fill="none" stroke="${t.key}" stroke-width="2.4"/><text x="160" y="31" font-size="9.5" text-anchor="middle" fill="${t.key}" font-weight="700">深睡時重播</text><text x="50" y="74" font-size="9" text-anchor="middle" fill="${t.sec}">白天暫存</text><text x="270" y="74" font-size="9" text-anchor="middle" fill="${t.sec}">長期儲存</text></g></svg><p style="text-align:center;color:${t.sec}">慢波 × 睡眠紡錘波</p>`,11,"1.2em")],
+ ["討論二：這個設計真正分不開的一件事，而不是一張通用的限制清單",PG("分不開的兩件事：睡眠長度與深睡",`<svg viewBox="0 0 320 70" style="width:86%;align-self:center"><g ${F}><rect x="6" y="20" width="68" height="24" fill="${t.aw}" stroke="${t.a}" stroke-width=".9"/><text x="40" y="36" font-size="11" font-weight="700" text-anchor="middle" fill="${t.text}">睡得久</text><rect x="126" y="20" width="68" height="24" fill="${t.bw}" stroke="${t.bl}" stroke-width=".9"/><text x="160" y="36" font-size="11" font-weight="700" text-anchor="middle" fill="${t.text}">睡得深</text><rect x="246" y="20" width="68" height="24" fill="${t.bg}" stroke="${t.text}" stroke-width=".9"/><text x="280" y="36" font-size="11" font-weight="700" text-anchor="middle" fill="${t.text}">記得多</text><path d="M76 32 H122 M196 32 H242" stroke="${t.text}" stroke-width="1.1"/><path d="M117 28 L122 32 L117 36 M237 28 L242 32 L237 36" fill="none" stroke="${t.text}" stroke-width="1.1"/><path d="M62 46 C110 70 210 70 256 46" fill="none" stroke="${t.edge}" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M250 44 L256 46 L251 51" fill="none" stroke="${t.edge}" stroke-width="1.2"/><text x="160" y="68" font-size="9.5" text-anchor="middle" fill="${t.sec}">?</text></g></svg><div style="display:grid;grid-template-columns:auto 1fr;gap:.5em 1.4em"><p><b>本設計</b></p><p>長度與深睡一起變動</p><p><b>分開的設計</b></p><p>同樣 60 分鐘・聲音刺激減少深睡</p></div>`,12,"1em")],
+ ["結論：回答開頭的兩個問題，磚紅給站得住的那一句，說到剛好",PG("結論",`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5%">${[["RQ1",`<span style="color:${t.key};font-weight:700">午睡提高一週後的保留</span>`,"長睡 − 不睡 = 22 個百分點"],["RQ2","長睡有效；短睡無差異","20 分鐘：幾乎沒有深睡"],["還不能說的","深睡，或睡眠長度","下一步：分開兩者"]].map(([h,a,b])=>`<div style="border-top:1px solid ${t.text};padding-top:.6em;display:flex;flex-direction:column;gap:.4em"><p><b>${h}</b></p><p>${a}</p><p>${b}</p></div>`).join("")}</div>`,13)]];
+}
+
+function icecream(t){
+ const H=(s,size=1.65)=>`<p style="font-size:${size}em;font-weight:800;line-height:1.25">${s}</p>`;
+ const N=t.b, VAN=t.a;
+ const scoop=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-11 3 C-11.2 -4.6 -6.4 -10.2 -0.2 -10.1 C6.2 -10 11.1 -4.9 10.9 2.8 C9.6 3.4 9.1 5.4 7.1 5 C5.3 4.6 4.7 6.9 2.7 6.3 C0.9 5.8 0.1 7.5 -1.9 6.7 C-3.8 6 -4.6 7.3 -6.4 6.1 C-8 5.1 -9.4 4.3 -11 3 Z" fill="${t.key}"/><path d="M-7.6 6.2 L-0.4 25.5 L7.4 5.4" fill="none" stroke="${t.b}" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M-4.6 10.2 L3.9 15.8 M3.2 9.6 L-3.3 16.4 M-2 19.2 L1.6 21.6" fill="none" stroke="${t.b}" stroke-width=".7" stroke-linecap="round" opacity=".8"/></g>`;
+ const bars=(vals,base,c,w=150,h=70,hl,label)=>{const max=Math.max(...vals);return `<svg viewBox="0 0 ${w} ${h+16}" style="width:100%"><g ${F}><path d="M4 ${h} H${w-4}" stroke="${t.text}" stroke-width="1"/>${vals.map((v,i)=>{const bh=(v-base)/(max-base)*(h-8);const x=12+i*(w-24)/vals.length;const bw=(w-24)/vals.length-14,r=Math.min(4,bw/2,bh),cc=hl===i?t.kf:(Array.isArray(c)?c[i]:c),paint=cc==="V"?`fill="${VAN}" stroke="${t.b}" stroke-width=".9"`:`fill="${cc}"`;return `<path d="M${x} ${h} V${h-bh+r} a${r} ${r} 0 0 1 ${r} ${-r} H${x+bw-r} a${r} ${r} 0 0 1 ${r} ${r} V${h} Z" ${paint}/>`}).join("")}<text x="4" y="${h+13}" font-size="9" fill="${t.sec}">${label||"從 "+base+" 開始"}</text></g></svg>`};
+ const MID=(inner,pn,pad="0 10%")=>SL(t,`<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:${pad}">${inner}</div>`,pn);
+
+ const Q=["零在哪裡？","單位是什麼？","比的是什麼？"];
+ const qmap=(cur,pn)=>SL(t,`<div style="position:absolute;inset:0;background:${VAN}"></div><div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 10%"><div style="display:flex;flex-direction:column;gap:.7em">${Q.map((q,i)=>`<p style="font-size:2.1em;font-weight:800;line-height:1.2;${i!==cur?"opacity:.25":""}">${q}</p>`).join("")}</div></div>`,pn);
+ const cat=(vals,labels,cols,w=150,h=70)=>{const max=Math.max(...vals);const n=vals.length,step=(w-24)/n,bw=step-22;return `<svg viewBox="0 -10 ${w} ${h+28}" style="width:100%"><g ${F}><path d="M4 ${h} H${w-4}" stroke="${t.text}" stroke-width="1"/>${vals.map((v,i)=>{const bh=v/max*(h-10),x=12+i*step+11,r=Math.min(4,bw/2),c=cols[i],paint=c==="V"?`fill="${VAN}" stroke="${t.b}" stroke-width=".9"`:`fill="${c}"`;return `<path d="M${x} ${h} V${h-bh+r} a${r} ${r} 0 0 1 ${r} ${-r} H${x+bw-r} a${r} ${r} 0 0 1 ${r} ${r} V${h} Z" ${paint}/><text x="${x+bw/2}" y="${h-bh-4}" font-size="9" font-weight="700" text-anchor="middle" fill="${t.text}">${v}</text><text x="${x+bw/2}" y="${h+13}" font-size="9" text-anchor="middle" fill="${t.sec}">${labels[i]}</text>`}).join("")}</g></svg>`};
+ const coverChart=`<svg viewBox="100 24 48 42" style="width:100%">${[[116,60,13,t.b],[126,60,20,"V"],[136,60,28,t.kf]].map(([x,y,h,c])=>`<path d="M${x-3.4} ${y} V${y-h+3.4} a3.4 3.4 0 0 1 6.8 0 V${y} Z" ${c==="V"?`fill="${VAN}" stroke="${t.b}" stroke-width=".45"`:`fill="${c}"`}/>`).join("")}<path d="M104 60.3 H108.6 M111.4 60.3 H144 M107.6 62.2 l2 -3.8 M110.4 62.2 l2 -3.8" fill="none" stroke="${t.text}" stroke-width=".6" stroke-linecap="round"/></svg>`;
+ return [
+ ["封面：一張截斷了縱軸的小圖，冰淇淋只住在顏色與圓角裡",SL(t,`<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%">${[[116,60,13,t.b],[126,60,20,"V"],[136,60,28,t.kf]].map(([x,y,h,c])=>`<path d="M${x-3.4} ${y} V${y-h+3.4} a3.4 3.4 0 0 1 6.8 0 V${y} Z" ${c==="V"?`fill="${VAN}" stroke="${t.b}" stroke-width=".45"`:`fill="${c}"`}/>`).join("")}<path d="M104 60.3 H108.6 M111.4 60.3 H144 M107.6 62.2 l2 -3.8 M110.4 62.2 l2 -3.8" fill="none" stroke="${t.text}" stroke-width=".6" stroke-linecap="round"/></svg><div style="position:absolute;left:8%;top:29%;width:60%"><p style="font-size:2.8em;font-weight:800;line-height:1.15">讀圖表不被騙</p><p style="margin-top:1em;color:${t.sec};font-weight:600">讀圖小工作坊</p></div>`)],
+ ["三個問題：香草色的底，三次都一樣；這一問留著，其他退淡",qmap(0,2)],
+ ["暖身：問題放大，圖放大，兩個選項",SL(t,`<div style="position:absolute;inset:0;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:6%;padding:0 8%"><div>${H("這兩根長條<br>差了幾倍？",2.6)}<div style="width:78%;margin-top:1em">${bars([96.2,98.7],95,[N,"V"],120,60)}</div></div><div style="display:flex;flex-direction:column;gap:.6em"><p style="font-size:1.8em;font-weight:700"><span style="color:${t.sec};margin-right:.6em">A</span>三倍</p><p style="font-size:1.8em;font-weight:700"><span style="color:${t.sec};margin-right:.6em">B</span>差不多</p><div style="visibility:hidden"><div style="width:80%;margin-top:.4em">${bars([96.2,98.7],0,[N,"V"],120,60)}</div><p style="font-size:1.15em;font-weight:700">從零畫，只差 2.6%</p></div></div></div>`,3)],
+ ["暖身的揭曉：同一頁原地揭曉；右邊多一張從零開始的圖",SL(t,`<div style="position:absolute;inset:0;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:6%;padding:0 8%"><div>${H("這兩根長條<br>差了幾倍？",2.6)}<div style="width:78%;margin-top:1em">${bars([96.2,98.7],95,[N,"V"],120,60)}</div></div><div style="display:flex;flex-direction:column;gap:.6em"><p style="font-size:1.8em;font-weight:700;opacity:.3"><span style="margin-right:.6em">A</span>三倍</p><p style="font-size:1.8em;font-weight:700;color:${t.key}"><span style="margin-right:.6em">B</span>差不多</p><div><div style="width:80%;margin-top:.4em">${bars([96.2,98.7],0,[N,"V"],120,60)}</div><p style="font-size:1.15em;font-weight:700">從零畫，只差 2.6%</p></div></div></div>`,4)],
+ ["第一問的延伸：刻度。兩張圖放大",SL(t,PAD(H("陡不等於快")+`<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-content:center;padding:0 2%">${[[30,"刻度拉長"],[64,"刻度壓扁"]].map(([d,s])=>`<div><svg viewBox="0 0 150 80" style="width:100%"><g ${F}><path d="M6 70 H146 M6 70 V6" stroke="${t.text}" stroke-width="1"/><path d="M10 ${70-d*0.25} C50 ${70-d*0.45} 90 ${70-d*0.7} 140 ${70-d}" fill="none" stroke="${N}" stroke-width="4" stroke-linecap="round"/></g></svg><p style="margin-top:.4em;font-size:1.1em">${s}</p></div>`).join("")}</div>`),5)],
+ ["練習一：每張圖比兩樣東西，所以用兩個口味色",SL(t,PAD(H("哪一張誠實？",2)+`<div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6%;align-content:center">${[["A",950],["B",0],["C",900]].map(([l,b])=>`<div><p style="font-size:1.5em;font-weight:800;margin-bottom:.3em">${l}</p>${bars([958,1003],b,[N,"V"],110,60)}</div>`).join("")}</div>`),6)],
+ ["揭曉：同一頁原地揭曉，A 與 C 退後，B 留下",SL(t,PAD(H("哪一張誠實？",2)+`<div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6%;align-content:center">${[["A",950],["B",0],["C",900]].map(([l,b])=>`<div style="${l==="B"?"":"opacity:.28"}"><p style="font-size:1.5em;font-weight:800;margin-bottom:.3em;${l==="B"?"color:"+t.key:""}">${l}</p>${bars([958,1003],b,[N,"V"],110,60)}${l==="B"?`<p style="margin-top:.5em;font-size:1.2em;font-weight:700">縱軸從零開始</p>`:""}</div>`).join("")}</div>`),7)],
+ ["回到三個問題：第二問，其他兩問退淡",qmap(1,8)],
+ ["第二問：單位。總數和每萬人，兩個城市換了位置",SL(t,`<div style="position:absolute;inset:0;padding:7% 8%;display:flex;flex-direction:column">${H("哪一個城市的交通比較危險？",1.8)}<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10%;align-content:center">${[["事故總數（件）",[1200,310]],["每萬人的事故（件）",[4.1,6.3]]].map(([u,v])=>`<div><p style="font-weight:700;font-size:1.1em;margin-bottom:.3em">${u}</p>${cat(v,["A 市","B 市"],u.startsWith("每萬人")?[N,t.kf]:[N,"V"])}</div>`).join("")}</div></div>`,9)],
+ ["回到三個問題：第三問",qmap(2,10)],
+ ["第三問：比的是什麼。成長 50% 是從多少開始",SL(t,`<div style="position:absolute;inset:0;display:grid;grid-template-columns:1.1fr 1fr;gap:8%;align-items:center;padding:0 8%"><div><p style="font-weight:800;font-size:1.25em;margin-bottom:.7em">「訂單比上個月成長 50%！」</p><div style="width:78%">${cat([2,3],["上個月","這個月"],[N,N],120,60)}</div></div><p style="font-size:2.6em;font-weight:800;line-height:1.35;color:${t.key}">2 → 3 筆</p></div>`,11)],
+ ["練習二：整頁只有一個問題",SL(t,`<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.1fr;gap:8%;align-items:center;padding:0 9%"><svg viewBox="-60 -60 120 120" style="width:82%">${(()=>{const parts=[[46,t.b],[38,"V"],[28,t.kf]];let a=-90,o="";parts.forEach(([v,c])=>{const sweep=v/112*360,a2=a+sweep,r=52,x1=r*Math.cos(a*Math.PI/180),y1=r*Math.sin(a*Math.PI/180),x2=r*Math.cos(a2*Math.PI/180),y2=r*Math.sin(a2*Math.PI/180),m=(a+a2)/2*Math.PI/180;o+=`<path d="M0 0 L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${sweep>180?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" ${c==="V"?`fill="${VAN}" stroke="${t.b}" stroke-width=".9"`:`fill="${c}" stroke="${t.bg}" stroke-width="1.2"`}/><text x="${(34*Math.cos(m)).toFixed(1)}" y="${(34*Math.sin(m)+3.5).toFixed(1)}" font-size="10" font-weight="700" text-anchor="middle" fill="${c==="V"?t.text:"#fff"}" ${F}>${v}%</text>`;a=a2});return o})()}</svg><p style="font-size:2.6em;font-weight:800;line-height:1.3">加起來<br>是多少？</p></div>`,12)],
+ ["回到封面那張圖：三個問題一起問，問出它缺了什麼",SL(t,PAD(`<div style="flex:1;display:grid;grid-template-columns:.8fr 1fr;gap:9%;align-items:center"><div>${coverChart}</div><div style="display:flex;flex-direction:column;gap:1em"><div style="display:grid;grid-template-columns:auto 1fr;gap:.9em 1em;align-items:baseline">${[["零在哪裡？","縱軸截斷"],["單位是什麼？","—"],["比的是什麼？","—"]].map(([q,a])=>`<p style="font-weight:800;font-size:1.3em">${q}</p><p style="font-size:1.3em;font-weight:700;color:${t.key}">${a}</p>`).join("")}</div></div></div>`),13)],
+ ["帶走的：全場的答案置中，草莓紅",MID(`<div style="text-align:center"><p style="font-size:3em;font-weight:800;line-height:1.3;color:${t.key}">零點・單位・比較對象</p></div>`,14,"0 6%")],
+ ["回家練習：一句話放在左下，安靜收尾",SL(t,`<div style="position:absolute;left:10%;bottom:22%"><p style="font-weight:700;color:${t.sec}">回家練習</p><p style="font-size:1.6em;font-weight:800;line-height:1.5">一張真實的圖 × 三個問題</p></div>`,15)]];
+}
+
+function iris(t){
+ const S=(s,size=1.5,w=400)=>`<p style="font-family:${SERIF};font-size:${size}em;font-weight:${w};line-height:1.45">${s}</p>`;
+ const K=s=>`<b style="font-weight:700;color:${t.key}">${s}</b>`;
+ const ringPts=()=>{const pts=[];let a=0;for(let i=0;i<22;i++){pts.push(a);a+=(i<7?5.5:(360-38.5)/15)}return pts};
+ const ring=(jam,style)=>`<svg viewBox="0 0 200 200" style="${style}" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="${t.rule}" stroke-width="2"/>${ringPts().map((d,i)=>{const r=(d-90)*Math.PI/180,x=100+80*Math.cos(r),y=100+80*Math.sin(r),on=jam&&i<7;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.2" fill="${on?t.key:"#fff"}" stroke="${on?t.key:t.b}" stroke-width="1.8"/>`}).join("")}</svg>`;
+ const faintRing=`<div style="position:absolute;right:-6%;bottom:-14%;width:44%;opacity:.16">${ring(false,"width:100%")}</div>`;
+ const STOPS=["沒有瓶頸也會塞","塞車往後走","一台車就能改變"];
+ const route=(cur,pn)=>SL(t,`<div style="position:absolute;inset:0;padding:8% 9%;display:flex;flex-direction:column">${S("塞車的三件事",1.45)}<div style="flex:1;display:flex;align-items:center"><div style="position:relative;width:100%;display:grid;grid-template-columns:repeat(3,1fr)"><div style="position:absolute;left:16.6%;right:16.6%;top:calc(2.15em - 1px);height:2px;background:${t.rule}"></div>${STOPS.map((l,i)=>{const on=i===cur;return `<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:.7em;${on?"":"opacity:.32"}"><div style="height:1em;display:flex;align-items:flex-end">${on?`<span style="display:block;width:.55em;height:.55em;border-radius:50%;background:${t.g}"></span>`:""}</div><div style="height:1.1em;display:flex;align-items:center"><span style="display:block;width:${on?1.1:.8}em;height:${on?1.1:.8}em;border-radius:50%;background:${on?t.key:"#fff"};border:2px solid ${on?t.key:t.b};box-sizing:border-box"></span></div><div style="height:2.6em;display:flex;align-items:flex-start"><p style="font-family:${SERIF};font-size:${on?1.55:1.3}em;font-weight:${on?700:400};color:${on?t.key:t.text};line-height:1.2">${l}</p></div></div>`}).join("")}</div></div></div>`,pn);
+ const big=(n,unit,cap,pn)=>SL(t,`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3em"><p style="font-family:${SERIF};font-size:7em;font-weight:700;color:${t.key};line-height:1">${n}${unit?`<span style="font-size:.28em;font-weight:400;margin-left:.2em">${unit}</span>`:""}</p><div style="height:3px;width:3em;border-radius:2px;background:${t.g};margin:.3em 0 .7em"></div>${S(cap,1.3)}</div>`,pn);
+ const waveRow=(cx,y)=>{let x=12,out="";while(x<312){const near=Math.abs(x-cx)<26;out+=`<circle cx="${x}" cy="${y}" r="4" fill="${near?t.key:"#fff"}" stroke="${near?t.key:t.b}" stroke-width="1.5"/>`;x+=near?9.5:21}return `<path d="M4 ${y+9} H316" stroke="${t.rule}" stroke-width="1.4"/>${out}`};
+ return [
+ ["封面：問題；一圈極淡的車，來自第一站的實驗",SL(t,`${faintRing}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10%">${S(`塞車<br><b style="font-weight:700">從哪裡來</b>`,2.6)}</div>`)],
+ ["鉤子：先埋一個數字",big("22","台","一圈 230 公尺<br>沒有號誌，沒有路口",2)],
+ ["路線圖：三件事；這一站留著，其他退淡，每次都一樣",route(0,3)],
+ ["第一站：要大家都開一樣快，車還是自己擠成一團",SL(t,`<div style="position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:6%;padding:0 8%"><div>${S(`時速 30 公里<br>${K("自己擠成一團")}`,1.55)}<p style="font-family:${SERIF};margin-top:1em;color:${t.sec}">杉山等人，2008，環形跑道實驗</p></div><div style="padding:0 6%">${ring(true,"width:100%")}</div></div>`,4)],
+ ["回到路線圖：第二站",route(1,5)],
+ ["第二站的數字：塞車的波往後走的速度",big("15","公里／小時","塞車波的速度<br>逆著車流",6)],
+ ["第二站（主角）：同一條路，三個時刻；車往前，擠成一團的地方往後",SL(t,`<div style="position:absolute;inset:0;padding:7% 8%;display:flex;flex-direction:column">${S(`車往前，塞車${K("往後")}`,1.5)}<div style="flex:1;display:grid;grid-template-columns:auto 1fr;gap:0 1.2em;align-items:center;align-content:center"><div style="display:flex;flex-direction:column;justify-content:space-around;height:100%;font-family:${SERIF};color:${t.sec}"><p>此刻</p><p>幾秒後</p><p>再幾秒後</p></div><svg viewBox="0 0 320 132" style="width:100%">${waveRow(230,18)}${waveRow(170,62)}${waveRow(110,106)}<path d="M250 128 H300 M294 124 L300 128 L294 132" fill="none" stroke="${t.sec}" stroke-width="1.2"/><text x="244" y="131" font-size="10" text-anchor="end" fill="${t.sec}" font-family="${SERIF}">車的方向</text></svg></div></div>`,7)],
+ ["回到路線圖：第三站",route(2,8)],
+ ["第三站：二十二變成一",big("1","台",`平順駕駛的車<br>走走停停消失<br><span style="font-size:.8em;color:${t.sec}">Stern 等人，2018</span>`,9)],
+ ["收攏：塞車是一個波，也可以被吸收",SL(t,`<div style="position:absolute;inset:0;padding:7% 8%;display:flex;flex-direction:column">${S("塞車是一個波",1.5)}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.4em">${[["一次急煞","波往後傳","整條路停下",0],["留一點車距","把波吸收","走走停停消失",1]].map(([a,b,c,k])=>`<div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.8em;font-family:${SERIF};font-size:1.35em;text-align:center"><p style="${k?`color:${t.key};font-weight:700`:""}">${a}</p><p style="color:${t.sec}">→</p><p style="${k?`color:${t.key};font-weight:700`:""}">${b}</p><p style="color:${t.sec}">→</p><p style="${k?`color:${t.key};font-weight:700`:""}">${c}</p></div>`).join("")}</div></div>`,10)],
+ ["引言：實驗作者自己的結論",SL(t,`<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 13%"><p style="font-size:4em;line-height:.6;color:${t.b};font-family:Georgia,serif">“</p>${S(`瓶頸只是觸發點，<br>不是塞車${K("真正的源頭")}。`,1.9)}<p style="font-family:${SERIF};margin-top:1em;color:${t.sec}">杉山雄規等，2008（研究結論的中譯）</p></div>`,11)],
+ ["結語：封面那一圈車回來，車與車之間留著距離；只留一個詞",SL(t,`${faintRing}<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12%">${S(K("車距"),2.6)}</div>`,12)]];
+}
+function cyano(t){
+ let fid=0;
+ const CY=(inner,pn)=>{fid++;return `<div class="slide" style="background:${t.paper};color:${t.text};font-family:${SANS}"><svg viewBox="0 0 1600 900" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><defs><filter id="cy${fid}" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.002 0.03" numOctaves="2" seed="${fid*7}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="e"/><feTurbulence type="fractalNoise" baseFrequency="0.0025 0.009" numOctaves="2" seed="${fid*3+1}"/><feColorMatrix values="0 0 0 0 .07  0 0 0 0 .17  0 0 0 0 .36  .55 0 0 0 -.2"/><feComposite in2="e" operator="in" result="m"/><feMerge><feMergeNode in="e"/><feMergeNode in="m"/></feMerge></filter></defs><rect x="46" y="42" width="1508" height="816" fill="${t.bg}" filter="url(#cy${fid})"/></svg>${inner}${pn?`<p style="position:absolute;right:6.5%;bottom:6.5%;font-size:1.3cqw;color:${t.sec}">${pn}</p>`:""}</div>`};
+ const H=(s,size=1.55)=>`<p style="font-family:${SERIF};font-size:${size}em;font-weight:600;color:${t.paper};line-height:1.3">${s}</p>`;
+ const P=(s,size=1.05,c=t.text)=>`<p style="font-size:${size}em;font-weight:300;color:${c};line-height:1.6">${s}</p>`;
+ const K=s=>`<b style="font-weight:700;color:${t.paper}">${s}</b>`;
+ const BOX=(inner,pn)=>CY(`<div style="position:absolute;inset:0;padding:9% 10% 10%;display:flex;flex-direction:column">${inner}</div>`,pn);
+ // light curve: flat line with trapezoid dips
+ const curve=(x0,x1,y,dips)=>{let d=`M${x0} ${y}`;dips.forEach(([c,w,dep])=>{const e=Math.min(14,w/4);d+=` H${c-w/2} L${c-w/2+e} ${y+dep} H${c+w/2-e} L${c+w/2} ${y}`});return d+` H${x1}`};
+ const disc=(cx,cy,r,px,py,pr)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.paper}"/><circle cx="${px}" cy="${py}" r="${pr}" fill="${t.bg}"/>`;
+ const STOPS=[["1","變暗了","有東西經過"],["2","暗多少","它有多大"],["3","多久一次","它的一年"]];
+ const map=(cur,pn)=>{const G=t.ghost,W=t.paper,c=i=>i===cur?W:G,sw=i=>i===cur?5:3;
+  const D=[[170,96,78],[450,96,78],[830,96,78]],Y=70;
+  const base=curve(30,970,Y,D);
+  return BOX(`${H("怎麼從光裡讀出一顆行星")}<div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 1000 330" style="width:100%"><path d="${base}" fill="none" stroke="${G}" stroke-width="3" stroke-linejoin="round"/>${cur===0?`<path d="${curve(95,245,Y,[D[0]])}" fill="none" stroke="${W}" stroke-width="6" stroke-linejoin="round"/>`:""}<path d="M450 ${Y+8} V${Y+70} M436 ${Y+8} H464 M436 ${Y+70} H464" fill="none" stroke="${c(1)}" stroke-width="${sw(1)}"/><path d="M450 190 H830 M450 176 V204 M830 176 V204" fill="none" stroke="${c(2)}" stroke-width="${sw(2)}"/>${STOPS.map(([n,a,b],i)=>{const x=[170,450,640][i],on=i===cur;return `<text x="${x}" y="${i===2?250:250}" text-anchor="middle" font-family="${SERIF}" font-size="${on?44:38}" font-weight="${on?700:400}" fill="${c(i)}">${a}</text><text x="${x}" y="296" text-anchor="middle" font-family="${SANS}" font-size="28" font-weight="300" fill="${on?t.text:G}">${b}</text>`}).join("")}</svg></div>`,pn)};
+ const big=(n,unit,cap,sub,pn)=>CY(`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.5em;padding:0 12%"><p style="font-family:${SERIF};font-size:6.4em;font-weight:600;color:${t.paper};line-height:1">${n}${unit?`<span style="font-size:.3em;font-weight:400;margin-left:.15em">${unit}</span>`:""}</p>${P(cap,1.25)}${sub?P(sub,.95,t.sec):""}</div>`,pn);
+ const dots=()=>{let o="";for(let i=0;i<200;i++){const x=12+(i%20)*24,y=12+Math.floor(i/20)*24,on=i===127;o+=`<circle cx="${x}" cy="${y}" r="${on?8:6.5}" fill="${on?t.paper:"none"}" stroke="${on?t.paper:t.ghost}" stroke-width="1.6"/>`}return `<svg viewBox="0 0 480 240" style="width:100%">${o}</svg>`};
+ return [
+ ["封面：一顆星，一個小小的缺口；行星是擋住光的那一點",CY(`<svg viewBox="0 0 1600 900" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">${disc(1400,450,370,1118,372,24)}</svg><div style="position:absolute;left:10%;top:0;bottom:0;width:44%;display:flex;flex-direction:column;justify-content:center;gap:.9em">${H("看見<br>擋住光的東西",2.6)}${P("系外行星與凌日法",1.15,t.sec)}</div>`)],
+ ["鉤子：先說為什麼直接看不到",big("一百億","倍","太陽 ÷ 地球　可見光的亮度","",2)],
+ ["轉折：一頁空鏡頭。只有一顆星和一個缺口，讓講者說那句話",CY(`<svg viewBox="0 0 1600 900" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">${disc(800,450,210,690,400,18)}</svg>`,3)],
+ ["地圖：一條光的曲線上的三件事；這一站亮著，其他半曝光，每次都一樣",map(0,4)],
+ ["第一站：光暗了一下",BOX(`${H("光變曲線")}<div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 1000 300" style="width:100%"><path d="M60 30 V262 H970" fill="none" stroke="${t.ghost}" stroke-width="2"/><text x="44" y="42" text-anchor="end" font-family="${SANS}" font-size="30" fill="${t.sec}">亮</text><text x="970" y="296" text-anchor="end" font-family="${SANS}" font-size="30" fill="${t.sec}">時間</text><path d="${curve(70,960,80,[[520,170,90]])}" fill="none" stroke="${t.paper}" stroke-width="5" stroke-linejoin="round"/><text x="520" y="222" text-anchor="middle" font-family="${SERIF}" font-size="34" fill="${t.text}">凌日</text></svg></div>`,5)],
+ ["回到地圖：第二站",map(1,6)],
+ ["第二站：同一個比例，兩種大小",BOX(`${H("凹陷的深度")}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.3em">${[["木星大小","暗 1%",60,false],["地球大小","暗 0.008%",.5,true]].map(([a,b,dep,k])=>`<div style="display:grid;grid-template-columns:7em 1fr 7em;align-items:center;gap:1em"><p style="font-family:${SERIF};font-size:1.2em;color:${k?t.paper:t.text};font-weight:${k?700:400}">${a}</p><svg viewBox="0 0 600 90" style="width:100%"><path d="${curve(0,600,15,[[300,150,dep]])}" fill="none" stroke="${k?t.paper:t.text}" stroke-width="4" stroke-linejoin="round"/></svg><p style="font-size:1.1em;color:${k?t.paper:t.text};font-weight:${k?700:300}">${b}</p></div>`).join("")}</div>`,7)],
+ ["第二站的數字",big(`<span style="font-size:.4em;font-weight:400;margin-right:.1em">＜</span>萬分之一`,"","地球凌日時，太陽變暗的比例","",8)],
+ ["回到地圖：第三站",map(2,9)],
+ ["第三站：凹陷一再回來",BOX(`${H("凹陷的間隔")}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.6em"><svg viewBox="0 0 1000 220" style="width:100%"><path d="${curve(20,980,50,[[170,96,64],[500,96,64],[830,96,64]])}" fill="none" stroke="${t.paper}" stroke-width="5" stroke-linejoin="round"/><path d="M170 150 H500 M500 150 H830 M170 136 V164 M500 136 V164 M830 136 V164" fill="none" stroke="${t.sec}" stroke-width="2"/><text x="335" y="205" text-anchor="middle" font-family="${SERIF}" font-size="38" fill="${t.text}">一年</text><text x="665" y="205" text-anchor="middle" font-family="${SERIF}" font-size="38" fill="${t.text}">一年</text></svg></div>`,10)],
+ ["方法真正的盲點：只有軌道剛好側對我們的，才會經過",BOX(`${H("約兩百分之一")}<div style="flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:7%"><div>${dots()}</div><div style="display:flex;flex-direction:column;gap:.9em">${P(`軌道${K("側對")}地球，才會凌日`,1.15)}${P("類地球軌道：約 0.5%",1,t.sec)}</div></div>`,11)],
+ ["結果：一條長條，四分之三是看光變暗找到的",BOX(`${H("已確認的系外行星")}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.1em"><p style="font-family:${SERIF};font-size:4.6em;font-weight:600;color:${t.paper};line-height:1">6,000<span style="font-size:.3em;font-weight:400;margin-left:.2em">顆以上</span></p><svg viewBox="0 0 1000 40" style="width:100%"><rect x="0" y="4" width="1000" height="32" fill="none" stroke="${t.ghost}" stroke-width="2"/><rect x="0" y="4" width="750" height="32" fill="${t.paper}"/></svg>${P(`${K("約四分之三")}：凌日法`,1.15)}${P("NASA，2025 年 9 月；之後還在增加。",.9,t.sec)}</div>`,12)],
+ ["結語：封面那顆星回來，缺口已經走到另一邊；不再加字，這張圖就是句點",CY(`<svg viewBox="0 0 1600 900" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">${disc(1400,450,370,1452,604,24)}</svg>`,13)]];
+}
+const SPEC={academic,icecream,iris,cyano};
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const lum=h=>{const n=[1,3,5].map(i=>lin(parseInt(h.slice(i,i+2),16)));return .2126*n[0]+.7152*n[1]+.0722*n[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};
+const on=h=>lum(h)>.35?"#141414":"#FCFCFA";
+const $=id=>document.getElementById(id);
+function render(key){
+  const t=T[key];
+  $("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===key));
+  $("report").innerHTML=t.report.map(([h,ps])=>`<div><h3>${h}</h3>${ps.map(p=>`<p>${p}</p>`).join("")}</div>`).join("");
+  $("sw").innerHTML=t.sw.map(([n,k,u])=>{const h=t[k];return `<div class="sw"><div class="chip" style="background:${h};color:${on(h)};${k==="bg"?"box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)":""}">${n}</div><div class="meta"><div class="hex"><span>${h}</span><button type="button" data-hex="${h}">複製</button></div>${u?`<span class="use">${u}</span>`:""}${k==="bg"?"":`<span class="cr">對比度 ${cr(h,t.bg)} : 1</span>`}</div></div>`}).join("");
+  $("talk").textContent=t.talk;
+  $("slides").innerHTML=SPEC[key](t).map(([c,s],i)=>`<div><p class="cap">${i+1}. ${c}</p>${s}</div>`).join("");
+  $("rules").innerHTML=t.rules.map(r=>`<li>${r}</li>`).join("");
+  try{localStorage.setItem("palette-theme",key)}catch(e){}
+}
+$("tabs").innerHTML=Object.entries(T).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="false"><i style="background:${t.dot}"></i>${t.name}</button>`).join("");
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)render(b.dataset.k)});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-hex]");if(!b)return;const h=b.dataset.hex;
+  try{navigator.clipboard.writeText(h).then(()=>{b.textContent="已複製";setTimeout(()=>b.textContent="複製",1200)},()=>{b.textContent=h})}catch(_){b.textContent=h}});
+let start="academic";try{const s=localStorage.getItem("palette-theme");if(T[s])start=s}catch(e){}
+render(start);
+}
+</script>
+</body>
+</html>
