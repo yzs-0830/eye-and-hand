@@ -25,7 +25,9 @@
 
 ### 看看它做出來的東西
 
-[色卡頁面](https://yzs-0830.github.io/eye-and-hand/)（[`docs/index.html`](docs/index.html)）有四套主題，每套都是一場完整的示範演講：報告方向、設計報告、配色，和十二到十五頁投影片。
+[六場演講](https://yzs-0830.github.io/eye-and-hand/)（[`docs/index.html`](docs/index.html)）：一次一張投影片，自己翻頁，底下是講者那時候會說的話，可以切換中文和英文字幕。
+
+其中四場用的是 skill 裡的四套主題：
 
 | 主題 | 場合 | 顏色從哪裡來 |
 |---|---|---|
@@ -35,6 +37,8 @@
 | 藍曬 | 公開演講、非學術場合、暗場 | 1842 年的藍曬法：照到光的紙變成普魯士藍，被擋住的地方留下白 |
 
 主題的意象住在構成裡，不畫進內容：冰淇淋主題裡沒有一球冰淇淋，鳶尾花主題裡沒有一片花瓣。
+
+另外兩場是 Claude 後來用英文做的，〈&〉和〈The Shipping Forecast〉，外觀都是為那個題目從頭設計的，不在四套主題裡。
 
 ### 安裝
 
@@ -93,7 +97,7 @@ cp -R eye-and-hand/skills/considered-slides ~/.claude/skills/
 ### 授權
 
 - 文件與 skill（`.md`）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)。
-- 腳本與色卡（`.py`、`.html`）：[MIT](https://opensource.org/license/mit)。
+- 腳本與示範頁（`.py`、`.html`）：[MIT](https://opensource.org/license/mit)。
 
 使用與改作請標注來源，詳見 [LICENSE](LICENSE)。
 
@@ -149,7 +153,9 @@ Install both for the best result: the slide skill reads the eye before it builds
 
 ### What it makes
 
-The [colour card page](https://yzs-0830.github.io/eye-and-hand/) ([`docs/index.html`](docs/index.html)) shows four themes, each as a complete sample talk: the talk's direction, the design report, the palette, and twelve to fifteen slides.
+[Six talks](https://yzs-0830.github.io/eye-and-hand/) ([`docs/index.html`](docs/index.html)): one slide at a time, at your own pace, with the line the speaker would say underneath. Subtitles switch between English and Chinese.
+
+Four of them use the themes in the skill:
 
 | Theme | Occasion | Where the colours come from |
 |---|---|---|
@@ -159,6 +165,8 @@ The [colour card page](https://yzs-0830.github.io/eye-and-hand/) ([`docs/index.h
 | 藍曬 (Cyanotype) | public talks, non-academic settings, dark rooms | the 1842 cyanotype: paper that meets the light turns Prussian blue, and what blocks the light stays white |
 
 Each theme's imagery lives in the composition, not in the content: there is no scoop of ice cream in the ice-cream theme and no petal in the iris theme.
+
+The other two, "&" and "The Shipping Forecast", were made later and in English. Each has a look designed from scratch for its subject, outside the four themes.
 
 ### Install
 
@@ -217,7 +225,7 @@ Taste is hard to test. A writing skill can be judged by model judges; an eye can
 ### License
 
 - Documents and skills (`.md`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- Scripts and the colour card (`.py`, `.html`): [MIT](https://opensource.org/license/mit).
+- Scripts and the sample page (`.py`, `.html`): [MIT](https://opensource.org/license/mit).
 
 Please credit the source when using or adapting; see [LICENSE](LICENSE).
 

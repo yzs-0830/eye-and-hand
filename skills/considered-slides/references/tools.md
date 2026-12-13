@@ -2,7 +2,7 @@
 
 `craft.md` 的規格不依賴工具；這一頁說在常見的工具裡怎麼把它做出來，以及哪些效果做不到、要怎麼替代。只讀你這次用的那一節。
 
-repo 的 `docs/index.html`（色卡）是四套主題的參考實作：每一頁投影片都是純 HTML 加 SVG，可以直接打開來看原始碼。
+repo 的 `docs/index.html`（六場演講的示範頁）是四套主題的參考實作：每一頁投影片都是純 HTML 加 SVG，可以直接打開來看原始碼。
 
 ---
 
@@ -14,16 +14,13 @@ repo 的 `docs/index.html`（色卡）是四套主題的參考實作：每一頁
 - **cqw 要設在容器的子元素上，不要設在容器本身。** 容器自己的 `font-size: 2.083cqw` 量的是它外面的容器（沒有的話就是整個視窗），只有投影片剛好佔滿視窗時才看起來對；縮成縮圖或放進格子裡，字就會爆出來。寫成 `.slide > * { font-size: 2.083cqw }`，內層再用 em。
 - **圖。** 用內嵌 SVG 畫，`viewBox` 固定，寬度 100%。SVG 裡的文字字級以 viewBox 為單位；在 1000 寬的 viewBox 裡，要被讀的標籤至少 28（暗底的藍曬至少 30）。
 - **講稿。** 放在投影片檔案裡的 `<aside>`，只給講者看。`scripts/deck_metrics.py` 讀得懂兩種結構：一份 HTML 裡多個 `class` 含 `slide` 的 `section` 或 `div`；或每頁一個 HTML 檔（放在一個資料夾，或 `project/slides/` 底下，順序寫在 `project/deck.json` 的 `order`）。它也會數 SVG 裡用重點色填色或描邊的元素。
-- **看成品。** 用瀏覽器打開；不能直接開本機檔案時，用 `python3 -m http.server` 在本機開一個伺服器，或用無頭 Chrome 截圖（`--headless --screenshot --window-size=1920,1080`），每一頁一張。全部縮圖並排的做法：把每一頁複製進一個網格，每格寬度相同；字級設在子元素上的話，縮圖會和全螢幕完全一致。
+- **看成品。** 縮圖和全螢幕都要看：有些毛病只有放到投影的大小才看得見。用瀏覽器打開；不能直接開本機檔案時，用 `python3 -m http.server` 在本機開一個伺服器，或用無頭 Chrome 截圖（`--headless --screenshot --window-size=1920,1080`），每一頁一張。全部縮圖並排的做法：把每一頁複製進一個網格，每格寬度相同；字級設在子元素上的話，縮圖會和全螢幕完全一致。
 - **對齊要量，不要目測。** 原地揭曉、地圖頁的點、提問頁和揭曉頁的位置，用瀏覽器量座標，確認前後兩頁完全一致。
-- **藍曬的印痕。** 每一頁底下放一層 SVG：一個比畫面略小的矩形，填普魯士藍，套一個濾鏡：
-  ```
-  feTurbulence type="fractalNoise" baseFrequency="0.002 0.03" numOctaves="2" → 位移用的雜訊
-  feDisplacementMap scale="10"                                         → 刷痕的邊
-  feTurbulence baseFrequency="0.0025 0.009" + feColorMatrix（深藍，alpha 約 0～0.15）
-  feComposite operator="in"，再 feMerge                                 → 藍色裡很淡的斑駁
-  ```
-  垂直方向的頻率要低，邊才會像橫向刷過的藥水；位移太大會像撕破的紙。每一頁用不同的 seed，濾鏡的 id 不要重複。完整的寫法見色卡原始碼裡的 `cyano` 函式。
+- **藍曬的印痕。** 每一頁底下放一層 SVG，填普魯士藍：
+  - **邊用路徑畫，不要用濾鏡位移。** 位移濾鏡在縮圖裡像刷痕，放大到全螢幕會變成一格一格的斷口。上下兩邊是幾乎平直、略有起伏的線；左右兩端是許多細的筆尖，長短不一，大多很短，偶爾一根長的。每一頁用不同的亂數種子。
+  - **藍色裡很淡的斑駁用濾鏡**：`feTurbulence baseFrequency="0.0022 0.0075"`，經 `feColorMatrix` 變成深藍、alpha 很低，再用 `feComposite operator="in"` 限制在藍色裡。濾鏡的 id 不要重複。
+
+  太均勻像機器切的，起伏太圓像發霉，鋸齒太大像撕破的紙。完整的寫法見示範頁原始碼裡 `cyano` 函式的 `brush`。
 - **冰淇淋的長條。** 用 `path` 畫：上面兩角是圓角，底部是直角，站在軸上。
 
 ## PowerPoint、Keynote、Google Slides

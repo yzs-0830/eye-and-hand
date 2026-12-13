@@ -3,62 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>簡報配色</title>
-<meta name="claude:search" content="A style card for a minimalist slide system with four switchable themes: a formal academic theme (朱墨本) shown on a paper report about naps and memory, an interactive teaching theme (冰淇淋) shown on a chart-reading workshop, and a purple iris theme (鳶尾花) shown on a lay talk about traffic jams, and a cyanotype theme (藍曬) shown on a public talk about finding exoplanets by the light they block. Each theme has a talk direction, a design report, its swatches, twelve sample slides in its own layout, and short usage notes.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@300;400;600;700;800&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<title>眼與手：六場演講</title>
+<meta name="description" content="六套簡報主題，每一套都是一場可以自己翻頁的演講。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@300;400;600;700;800&family=Noto+Serif+TC:wght@400;600;700&family=Cabin:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
 <style>
-/* VOICE: a quiet proof book; the sample slides carry each theme's character
-   IDEA: one tab per theme: direction, design report, swatches, then a twelve-slide talk
-   PICTURE: the twelve slides, drawn on each theme's real ground
-   COLOUR and TYPE: neutral chrome; Inter, Noto Sans TC and Noto Serif TC, the slide fonts
-   LAYOUT: tabs, report, swatches, slides, notes */
-:root{color-scheme:light dark;--bg:light-dark(#F3F2EF,#171716);--panel:light-dark(#FFFFFF,#222220);--ink:light-dark(#1A1A18,#ECECE8);--muted:light-dark(#5E5E58,#A3A39C);--line:light-dark(#DEDED8,#3A3A37)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Inter","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1120px;margin:0 auto;padding:40px max(16px,4vw) 64px;display:flex;flex-direction:column;gap:30px}
-h1{font-size:32px;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:19px;margin:0 0 12px}
-.sub{color:var(--muted);margin:6px 0 0}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
-.tabs button[aria-pressed=true]{border-color:var(--ink)}
-.tabs i{width:14px;height:14px;border-radius:50%;display:inline-block}
-.tabs button:focus-visible,.hex button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.report{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 32px}
-.report h3{font-size:15px;margin:0 0 6px}
-.report p{margin:0 0 8px;font-size:14px}
-.report b{font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.sw{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.chip{height:62px;display:flex;align-items:flex-end;padding:8px 10px;font-size:12px;font-weight:600}
-.meta{padding:9px 11px;display:flex;flex-direction:column;gap:2px}
-.hex{font-family:ui-monospace,Menlo,monospace;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hex button{font:inherit;font-size:11px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
-.use{font-size:12.5px;color:var(--muted)}
-.cr{font-size:12px;font-family:ui-monospace,Menlo,monospace;color:var(--muted)}
-.note{font-size:12px;color:var(--muted);margin:-6px 0 10px}
-.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
-.cap{font-size:13px;color:var(--muted);margin:0 0 6px}
-.slide{aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden;container-type:inline-size;line-height:1.5}
-.slide>*{font-size:2.083cqw}
-.slide p{margin:0}.slide svg{display:block}
-.rules{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
-.rules ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+/* WHO: a stranger from GitHub, alone, half a minute, asking only "is it any good?"
+   IDEA: a seat in the room. One slide at a time, the reader turns the page, the speaker's line sits underneath.
+   The page has no look of its own: wall, ink and edge come from the theme being shown. */
+:root{--wall:#E7E2D6;--ink:#22201C;--soft:#5A564F;--line:#CFC9BB;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Inter","Noto Sans TC","PingFang TC",sans-serif}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html,body{transition:background-color .7s}}
+html{background:var(--wall);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--sans);line-height:1.8}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+a{color:inherit;text-underline-offset:.25em}
+.in{width:min(100% - 48px,var(--w));margin-inline:auto;--w:min(1180px,calc((100svh - 236px)*16/9))}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;padding:26px 0 18px}
+h1{font-family:var(--serif);font-weight:700;font-size:20px;margin:0;line-height:1.4}
+.id{display:flex;align-items:baseline;gap:14px}.id p{margin:0;font-size:14px;color:var(--soft)}
+nav{display:flex;gap:26px}
+.pick{display:flex;align-items:baseline;gap:30px}
+#sub{display:flex;gap:12px;padding-left:30px;border-left:1px solid var(--line)}
+#sub button,nav button{font-size:15px;min-height:32px;color:var(--soft);border-bottom:2px solid transparent}
+#sub button[aria-pressed=true]{color:var(--ink);font-weight:700}
+nav button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--mark)}
+.slide{aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;line-height:1.5}
+.slide>*{font-size:2.083cqw}.slide p{margin:0}.slide svg{display:block}
+#stage{cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.under{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start;padding:22px 0 0;min-height:118px}
+#say{font-family:var(--serif);font-size:21px;line-height:1.75;margin:0;max-width:34em;text-wrap:pretty;text-indent:-.5em;padding-left:.5em}
+[data-sub=en]{--serif:'Source Serif 4','Noto Serif TC',serif}
+[data-sub=en] #say{font-size:23px;line-height:1.6;max-width:31em;text-indent:-.42em;padding-left:.42em}
+
+.turn{display:flex;align-items:center;gap:18px;font-size:15px;white-space:nowrap;padding-top:5px}
+.turn button{min-height:32px;border-bottom:1px solid currentColor}
+.turn button:disabled{opacity:.3;cursor:default}
+#n{font-variant-numeric:tabular-nums;color:var(--soft);min-width:3.6em;text-align:center}
+.why{--w:980px;padding-top:120px;display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:start}
+.why h2{font-family:var(--serif);font-size:32px;line-height:1.3;margin:0 0 4px}
+.why .use{color:var(--soft);margin:0 0 22px;font-size:15px}
+.why .src{font-size:17px;line-height:1.95;margin:0;max-width:25em}
+#cols button{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;min-height:52px;padding:0 20px;text-align:left;font-size:15px}
+#cols button:first-child{min-height:112px}
+#cols span:last-child{font-size:13px;font-variant-numeric:tabular-nums}
+.all{--w:1180px;padding-top:120px}
+.all h2{font-family:var(--serif);font-size:22px;margin:0 0 18px}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+#all button{display:block;width:100%;text-align:left}
+details{--w:1180px;margin-top:56px;border-top:1px solid var(--line);padding-top:18px}
+summary{cursor:pointer;font-size:15px}
+#full{columns:2;column-gap:64px;font-size:15px;padding-top:14px}
+#full p{margin:0 0 12px;break-inside:avoid}
+footer{--w:1180px;border-top:1px solid var(--line);margin-top:56px;padding:20px 0 64px;font-size:14px;color:var(--soft)}
+footer p{margin:0 0 6px;max-width:46em}
+@media (max-width:720px){
+ .in{width:calc(100% - 32px)}
+ header{padding:18px 0 14px;gap:8px}nav{gap:4px 16px;flex-wrap:wrap}
+ #stage{width:100vw;margin-left:-16px}
+ .under{grid-template-columns:1fr;gap:14px;min-height:0}
+ #say,[data-sub=en] #say{font-size:19px;min-height:6.6em}.pick{width:100%;justify-content:space-between;gap:12px}#sub{padding-left:14px;gap:14px}
+ .turn{justify-content:space-between}.turn button{min-height:44px}
+ .why{grid-template-columns:1fr;gap:36px;padding-top:72px}.all{padding-top:72px}
+ #all{grid-template-columns:1fr 1fr;gap:10px}#full{columns:1}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>簡報配色</h1>
-    <p class="sub">簡報 skill 的四套主題。每套都照同一個流程做：先定報告方向，再寫設計報告、替顏色找來歷，最後排成一場完整的示範。朱墨本與冰淇淋的題目和數字是虛構的示意；鳶尾花與藍曬的事實出自所列的研究與統計。</p>
-  </header>
-  <div class="tabs" id="tabs" role="group" aria-label="選擇主題"></div>
-  <section><h2>報告方向與設計報告</h2><div class="report" id="report"></div></section>
-  <section><h2>配色</h2><div class="grid" id="sw"></div></section>
-  <section><h2>整場示範</h2><p class="note" id="talk"></p><div class="slides" id="slides"></div></section>
-  <section class="rules"><h2>這套主題的手感</h2><ul id="rules"></ul></section>
+<main>
+<div class="in">
+ <header><div class="id"><h1>眼與手</h1><p id="by"></p></div><div class="pick"><nav id="nav" aria-label="演講 Talks"></nav><div id="sub" role="group" aria-label="字幕 Subtitles"><button type="button" data-l="zh" lang="zh-Hant">中</button><button type="button" data-l="en" lang="en">EN</button></div></div></header>
+ <div id="stage"></div>
+ <div class="under"><p id="say" aria-live="polite"></p><div class="turn"><button type="button" id="prev">上一頁</button><span id="n"></span><button type="button" id="next">下一頁</button></div></div>
 </div>
+<section class="in why"><div><h2 id="name"></h2><p class="use" id="use"></p><p class="src" id="src"></p></div><div id="cols"></div></section>
+<section class="in all"><h2 id="allh"></h2><div id="all"></div></section>
+<details class="in"><summary id="sum"></summary><div id="full"></div></details>
+<footer class="in"><p id="made"></p></footer>
+</main>
 <script>
 {
 const T={
@@ -117,7 +139,7 @@ function academic(t){
  ["結果二：每個人一個點，深睡越多記得越多；斜率就是重點",PG("深睡越多，記得越多",`<svg viewBox="-6 0 316 140" style="width:84%;align-self:center"><g ${F}><path d="M46 118 H304 M46 118 V10" stroke="${t.text}" stroke-width="1"/>${[0,10,20,30].map(v=>`<text x="${46+v/30*254}" y="130" font-size="8.5" text-anchor="middle" fill="${t.sec}">${v}</text>`).join("")}${[30,50,70,90].map(v=>`<text x="40" y="${118-(v-10)/80*104+3}" font-size="8.5" text-anchor="end" fill="${t.sec}">${v}</text>`).join("")}${PTS.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${t.aw}" stroke="${t.a}" stroke-width=".8"/>`).join("")}<path d="M46 76.8 L283.1 23.6" stroke="${t.key}" stroke-width="2.2"/><text x="175" y="139" font-size="9" text-anchor="middle" fill="${t.sec}">午睡中的深睡（分鐘）</text><text x="8" y="64" font-size="9" text-anchor="middle" fill="${t.sec}" transform="rotate(-90 8 64)">一週後保留率（%）</text></g></svg><p style="text-align:center">深睡 +10 分鐘　→　保留率 +<b style="color:${t.key}">15</b> 個百分點　<span style="color:${t.sec}">（<i>r</i> = .79）</span></p>`,9,".6em")],
  ["回到大綱：討論",outline(3,10)],
  ["討論一：為什麼是深睡",PG("深睡中的記憶重播",`<svg viewBox="0 0 320 92" style="width:100%"><g ${F}><rect x="10" y="22" width="80" height="34" fill="${t.bg}" stroke="${t.text}" stroke-width="1.2"/><text x="50" y="43" font-size="10" font-weight="700" text-anchor="middle" fill="${t.text}">海馬迴</text><rect x="230" y="22" width="80" height="34" fill="${t.bg}" stroke="${t.text}" stroke-width="1.2"/><text x="270" y="43" font-size="10" font-weight="700" text-anchor="middle" fill="${t.text}">新皮質</text><path d="M90 39 H228" stroke="${t.key}" stroke-width="2.4"/><path d="M220 34 L228 39 L220 44" fill="none" stroke="${t.key}" stroke-width="2.4"/><text x="160" y="31" font-size="9.5" text-anchor="middle" fill="${t.key}" font-weight="700">深睡時重播</text><text x="50" y="74" font-size="9" text-anchor="middle" fill="${t.sec}">白天暫存</text><text x="270" y="74" font-size="9" text-anchor="middle" fill="${t.sec}">長期儲存</text></g></svg><p style="text-align:center;color:${t.sec}">慢波 × 睡眠紡錘波</p>`,11,"1.2em")],
- ["討論二：這個設計真正分不開的一件事，而不是一張通用的限制清單",PG("分不開的兩件事：睡眠長度與深睡",`<svg viewBox="0 0 320 70" style="width:86%;align-self:center"><g ${F}><rect x="6" y="20" width="68" height="24" fill="${t.aw}" stroke="${t.a}" stroke-width=".9"/><text x="40" y="36" font-size="11" font-weight="700" text-anchor="middle" fill="${t.text}">睡得久</text><rect x="126" y="20" width="68" height="24" fill="${t.bw}" stroke="${t.bl}" stroke-width=".9"/><text x="160" y="36" font-size="11" font-weight="700" text-anchor="middle" fill="${t.text}">睡得深</text><rect x="246" y="20" width="68" height="24" fill="${t.bg}" stroke="${t.text}" stroke-width=".9"/><text x="280" y="36" font-size="11" font-weight="700" text-anchor="middle" fill="${t.text}">記得多</text><path d="M76 32 H122 M196 32 H242" stroke="${t.text}" stroke-width="1.1"/><path d="M117 28 L122 32 L117 36 M237 28 L242 32 L237 36" fill="none" stroke="${t.text}" stroke-width="1.1"/><path d="M62 46 C110 70 210 70 256 46" fill="none" stroke="${t.edge}" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M250 44 L256 46 L251 51" fill="none" stroke="${t.edge}" stroke-width="1.2"/><text x="160" y="68" font-size="9.5" text-anchor="middle" fill="${t.sec}">?</text></g></svg><div style="display:grid;grid-template-columns:auto 1fr;gap:.5em 1.4em"><p><b>本設計</b></p><p>長度與深睡一起變動</p><p><b>分開的設計</b></p><p>同樣 60 分鐘・聲音刺激減少深睡</p></div>`,12,"1em")],
+ ["討論二：這個設計真正分不開的一件事，而不是一張通用的限制清單",PG("分不開的兩件事：睡眠長度與深睡",`<svg viewBox="0 0 320 70" style="width:86%;align-self:center"><g ${F}><rect x="6" y="20" width="68" height="24" fill="${t.aw}" stroke="${t.a}" stroke-width=".9"/><text x="40" y="36" font-size="11" font-weight="700" text-anchor="middle" fill="${t.text}">睡得久</text><rect x="126" y="20" width="68" height="24" fill="${t.bw}" stroke="${t.bl}" stroke-width=".9"/><text x="160" y="36" font-size="11" font-weight="700" text-anchor="middle" fill="${t.text}">睡得深</text><rect x="246" y="20" width="68" height="24" fill="${t.bg}" stroke="${t.text}" stroke-width=".9"/><text x="280" y="36" font-size="11" font-weight="700" text-anchor="middle" fill="${t.text}">記得多</text><path d="M76 32 H122 M196 32 H242" stroke="${t.text}" stroke-width="1.1"/><path d="M117 28 L122 32 L117 36 M237 28 L242 32 L237 36" fill="none" stroke="${t.text}" stroke-width="1.1"/><path d="M62 46 C110 70 210 70 256 46" fill="none" stroke="${t.edge}" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M250 44 L256 46 L251 51" fill="none" stroke="${t.edge}" stroke-width="1.2"/><text x="160" y="67" font-size="12" font-weight="700" text-anchor="middle" fill="${t.sec}" stroke="${t.bg}" stroke-width="7" paint-order="stroke">?</text></g></svg><div style="display:grid;grid-template-columns:auto 1fr;gap:.5em 1.4em"><p><b>本設計</b></p><p>長度與深睡一起變動</p><p><b>分開的設計</b></p><p>同樣 60 分鐘・聲音刺激減少深睡</p></div>`,12,"1em")],
  ["結論：回答開頭的兩個問題，磚紅給站得住的那一句，說到剛好",PG("結論",`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5%">${[["RQ1",`<span style="color:${t.key};font-weight:700">午睡提高一週後的保留</span>`,"長睡 − 不睡 = 22 個百分點"],["RQ2","長睡有效；短睡無差異","20 分鐘：幾乎沒有深睡"],["還不能說的","深睡，或睡眠長度","下一步：分開兩者"]].map(([h,a,b])=>`<div style="border-top:1px solid ${t.text};padding-top:.6em;display:flex;flex-direction:column;gap:.4em"><p><b>${h}</b></p><p>${a}</p><p>${b}</p></div>`).join("")}</div>`,13)]];
 }
 
@@ -153,8 +175,8 @@ function icecream(t){
 function iris(t){
  const S=(s,size=1.5,w=400)=>`<p style="font-family:${SERIF};font-size:${size}em;font-weight:${w};line-height:1.45">${s}</p>`;
  const K=s=>`<b style="font-weight:700;color:${t.key}">${s}</b>`;
- const ringPts=()=>{const pts=[];let a=0;for(let i=0;i<22;i++){pts.push(a);a+=(i<7?5.5:(360-38.5)/15)}return pts};
- const ring=(jam,style)=>`<svg viewBox="0 0 200 200" style="${style}" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="${t.rule}" stroke-width="2"/>${ringPts().map((d,i)=>{const r=(d-90)*Math.PI/180,x=100+80*Math.cos(r),y=100+80*Math.sin(r),on=jam&&i<7;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.2" fill="${on?t.key:"#fff"}" stroke="${on?t.key:t.b}" stroke-width="1.8"/>`}).join("")}</svg>`;
+ const ringPts=even=>{if(even)return Array.from({length:22},(_,i)=>i*360/22);const pts=[];let a=0;for(let i=0;i<22;i++){pts.push(a);a+=(i<7?5.5:(360-38.5)/15)}return pts};
+ const ring=(jam,style,even)=>`<svg viewBox="0 0 200 200" style="${style}" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="${t.rule}" stroke-width="2"/>${ringPts(even).map((d,i)=>{const r=(d-90)*Math.PI/180,x=100+80*Math.cos(r),y=100+80*Math.sin(r),on=jam&&i<7;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.2" fill="${on?t.key:"#fff"}" stroke="${on?t.key:t.b}" stroke-width="1.8"/>`}).join("")}</svg>`;
  const faintRing=`<div style="position:absolute;right:-6%;bottom:-14%;width:44%;opacity:.16">${ring(false,"width:100%")}</div>`;
  const STOPS=["沒有瓶頸也會塞","塞車往後走","一台車就能改變"];
  const route=(cur,pn)=>SL(t,`<div style="position:absolute;inset:0;padding:8% 9%;display:flex;flex-direction:column">${S("塞車的三件事",1.45)}<div style="flex:1;display:flex;align-items:center"><div style="position:relative;width:100%;display:grid;grid-template-columns:repeat(3,1fr)"><div style="position:absolute;left:16.6%;right:16.6%;top:calc(2.15em - 1px);height:2px;background:${t.rule}"></div>${STOPS.map((l,i)=>{const on=i===cur;return `<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:.7em;${on?"":"opacity:.32"}"><div style="height:1em;display:flex;align-items:flex-end">${on?`<span style="display:block;width:.55em;height:.55em;border-radius:50%;background:${t.g}"></span>`:""}</div><div style="height:1.1em;display:flex;align-items:center"><span style="display:block;width:${on?1.1:.8}em;height:${on?1.1:.8}em;border-radius:50%;background:${on?t.key:"#fff"};border:2px solid ${on?t.key:t.b};box-sizing:border-box"></span></div><div style="height:2.6em;display:flex;align-items:flex-start"><p style="font-family:${SERIF};font-size:${on?1.55:1.3}em;font-weight:${on?700:400};color:${on?t.key:t.text};line-height:1.2">${l}</p></div></div>`}).join("")}</div></div></div>`,pn);
@@ -172,11 +194,18 @@ function iris(t){
  ["第三站：二十二變成一",big("1","台",`平順駕駛的車<br>走走停停消失<br><span style="font-size:.8em;color:${t.sec}">Stern 等人，2018</span>`,9)],
  ["收攏：塞車是一個波，也可以被吸收",SL(t,`<div style="position:absolute;inset:0;padding:7% 8%;display:flex;flex-direction:column">${S("塞車是一個波",1.5)}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.4em">${[["一次急煞","波往後傳","整條路停下",0],["留一點車距","把波吸收","走走停停消失",1]].map(([a,b,c,k])=>`<div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.8em;font-family:${SERIF};font-size:1.35em;text-align:center"><p style="${k?`color:${t.key};font-weight:700`:""}">${a}</p><p style="color:${t.sec}">→</p><p style="${k?`color:${t.key};font-weight:700`:""}">${b}</p><p style="color:${t.sec}">→</p><p style="${k?`color:${t.key};font-weight:700`:""}">${c}</p></div>`).join("")}</div></div>`,10)],
  ["引言：實驗作者自己的結論",SL(t,`<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 13%"><p style="font-size:4em;line-height:.6;color:${t.b};font-family:Georgia,serif">“</p>${S(`瓶頸只是觸發點，<br>不是塞車${K("真正的源頭")}。`,1.9)}<p style="font-family:${SERIF};margin-top:1em;color:${t.sec}">杉山雄規等，2008（研究結論的中譯）</p></div>`,11)],
- ["結語：封面那一圈車回來，車與車之間留著距離；只留一個詞",SL(t,`${faintRing}<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12%">${S(K("車距"),2.6)}</div>`,12)]];
+ ["結語：封面那一圈車回來，車與車之間留著距離；只留一個詞",SL(t,`<div style="position:absolute;right:-6%;bottom:-14%;width:44%;opacity:.16">${ring(false,"width:100%",true)}</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12%">${S(K("車距"),2.6)}</div>`,12)]];
 }
 function cyano(t){
  let fid=0;
- const CY=(inner,pn)=>{fid++;return `<div class="slide" style="background:${t.paper};color:${t.text};font-family:${SANS}"><svg viewBox="0 0 1600 900" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><defs><filter id="cy${fid}" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.002 0.03" numOctaves="2" seed="${fid*7}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="e"/><feTurbulence type="fractalNoise" baseFrequency="0.0025 0.009" numOctaves="2" seed="${fid*3+1}"/><feColorMatrix values="0 0 0 0 .07  0 0 0 0 .17  0 0 0 0 .36  .55 0 0 0 -.2"/><feComposite in2="e" operator="in" result="m"/><feMerge><feMergeNode in="e"/><feMergeNode in="m"/></feMerge></filter></defs><rect x="46" y="42" width="1508" height="816" fill="${t.bg}" filter="url(#cy${fid})"/></svg>${inner}${pn?`<p style="position:absolute;right:6.5%;bottom:6.5%;font-size:1.3cqw;color:${t.sec}">${pn}</p>`:""}</div>`};
+ // the coated area: one even coat, with separate bristle ends where each horizontal stroke lifts off
+ const brush=seed=>{let r=seed*9301+49297;const rnd=()=>(r=(r*9301+49297)%233280)/233280,f=v=>v.toFixed(1);
+  const edge=(y,xs)=>xs.map(x=>`L${x} ${f(y+(rnd()-.5)*5)}`).join(" "),X=[60,230,420,640,830,1040,1230,1390,1540];
+  let d=`M60 43 ${edge(43,X)} L1541 857 ${edge(857,[...X].reverse())}Z`;
+  for(const [x,dir] of [[70,-1],[1530,1]]){let y=44;while(y<852){const h=3+rnd()*9,len=5+rnd()*9+(rnd()>.86?10+rnd()*16:0);const e=Math.min(857,y+h+1.5);
+   const o=dir*10,p=[[x+o+dir*len*.7,y+.6],[x+o+dir*len*.6,e-.6]];if(dir<0)p.reverse();d+=`M${x} ${f(dir<0?e:y)} L${f(p[0][0])} ${f(p[0][1])} Q${f(x+o+dir*len)} ${f((y+e)/2)} ${f(p[1][0])} ${f(p[1][1])} L${x} ${f(dir<0?y:e)}Z`;y+=h}}
+  return d};
+ const CY=(inner,pn)=>{fid++;return `<div class="slide" style="background:${t.paper};color:${t.text};font-family:${SANS}"><svg viewBox="0 0 1600 900" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><defs><filter id="cy${fid}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0022 0.0075" numOctaves="3" seed="${fid*3+1}"/><feColorMatrix values="0 0 0 0 .07  0 0 0 0 .17  0 0 0 0 .36  .6 0 0 0 -.22"/><feComposite in2="SourceGraphic" operator="in" result="m"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="m"/></feMerge></filter></defs><path d="${brush(fid)}" fill="${t.bg}" filter="url(#cy${fid})"/></svg>${inner}${pn?`<p style="position:absolute;right:6.5%;bottom:6.5%;font-size:1.3cqw;color:${t.sec}">${pn}</p>`:""}</div>`};
  const H=(s,size=1.55)=>`<p style="font-family:${SERIF};font-size:${size}em;font-weight:600;color:${t.paper};line-height:1.3">${s}</p>`;
  const P=(s,size=1.05,c=t.text)=>`<p style="font-size:${size}em;font-weight:300;color:${c};line-height:1.6">${s}</p>`;
  const K=s=>`<b style="font-weight:700;color:${t.paper}">${s}</b>`;
@@ -204,30 +233,157 @@ function cyano(t){
  ["第三站：凹陷一再回來",BOX(`${H("凹陷的間隔")}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.6em"><svg viewBox="0 0 1000 220" style="width:100%"><path d="${curve(20,980,50,[[170,96,64],[500,96,64],[830,96,64]])}" fill="none" stroke="${t.paper}" stroke-width="5" stroke-linejoin="round"/><path d="M170 150 H500 M500 150 H830 M170 136 V164 M500 136 V164 M830 136 V164" fill="none" stroke="${t.sec}" stroke-width="2"/><text x="335" y="205" text-anchor="middle" font-family="${SERIF}" font-size="38" fill="${t.text}">一年</text><text x="665" y="205" text-anchor="middle" font-family="${SERIF}" font-size="38" fill="${t.text}">一年</text></svg></div>`,10)],
  ["方法真正的盲點：只有軌道剛好側對我們的，才會經過",BOX(`${H("約兩百分之一")}<div style="flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:7%"><div>${dots()}</div><div style="display:flex;flex-direction:column;gap:.9em">${P(`軌道${K("側對")}地球，才會凌日`,1.15)}${P("類地球軌道：約 0.5%",1,t.sec)}</div></div>`,11)],
  ["結果：一條長條，四分之三是看光變暗找到的",BOX(`${H("已確認的系外行星")}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.1em"><p style="font-family:${SERIF};font-size:4.6em;font-weight:600;color:${t.paper};line-height:1">6,000<span style="font-size:.3em;font-weight:400;margin-left:.2em">顆以上</span></p><svg viewBox="0 0 1000 40" style="width:100%"><rect x="0" y="4" width="1000" height="32" fill="none" stroke="${t.ghost}" stroke-width="2"/><rect x="0" y="4" width="750" height="32" fill="${t.paper}"/></svg>${P(`${K("約四分之三")}：凌日法`,1.15)}${P("NASA，2025 年 9 月；之後還在增加。",.9,t.sec)}</div>`,12)],
- ["結語：封面那顆星回來，缺口已經走到另一邊；不再加字，這張圖就是句點",CY(`<svg viewBox="0 0 1600 900" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">${disc(1400,450,370,1452,604,24)}</svg>`,13)]];
+ ["結語：封面那顆星回來，缺口已經走到另一邊；不再加字，這張圖就是句點",CY(`<svg viewBox="0 0 1600 900" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">${disc(1400,450,370,1452,604,24)}</svg>`)]];
 }
 const SPEC={academic,icecream,iris,cyano};
-const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
-const lum=h=>{const n=[1,3,5].map(i=>lin(parseInt(h.slice(i,i+2),16)));return .2126*n[0]+.7152*n[1]+.0722*n[2]};
-const cr=(a,b)=>{const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};
-const on=h=>lum(h)>.35?"#141414":"#FCFCFA";
-const $=id=>document.getElementById(id);
-function render(key){
-  const t=T[key];
-  $("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===key));
-  $("report").innerHTML=t.report.map(([h,ps])=>`<div><h3>${h}</h3>${ps.map(p=>`<p>${p}</p>`).join("")}</div>`).join("");
-  $("sw").innerHTML=t.sw.map(([n,k,u])=>{const h=t[k];return `<div class="sw"><div class="chip" style="background:${h};color:${on(h)};${k==="bg"?"box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)":""}">${n}</div><div class="meta"><div class="hex"><span>${h}</span><button type="button" data-hex="${h}">複製</button></div>${u?`<span class="use">${u}</span>`:""}${k==="bg"?"":`<span class="cr">對比度 ${cr(h,t.bg)} : 1</span>`}</div></div>`}).join("");
-  $("talk").textContent=t.talk;
-  $("slides").innerHTML=SPEC[key](t).map(([c,s],i)=>`<div><p class="cap">${i+1}. ${c}</p>${s}</div>`).join("");
-  $("rules").innerHTML=t.rules.map(r=>`<li>${r}</li>`).join("");
-  try{localStorage.setItem("palette-theme",key)}catch(e){}
+/* ---------- & : two inks, black only where they meet ---------- */
+T.amp={name:"&",bg:"#FAFAF6",a:"#F15A3C",b:"#1C6FB8",ink:"#1A272B",sec:"#6C777A",
+ sw:[["紙","bg"],["第一色：e","a"],["第二色：t","b"],["兩色疊在一起","ink"],["旁註","sec"]],
+ talk:"公開演講：〈&〉，圖書館的晚上，八分鐘，英文。",
+ report:[["",["<b>整場回答</b>：每天看見的這個符號，從哪裡來？","<b>故事</b>：手寫得太快，兩個字母黏成一個符號；嘴念得太快，四個字黏成一個名字。","<b>顏色的來歷</b>：疊印。e 和 t 各印一色，相疊的地方變成接近黑的第三色。只有在講兩樣東西怎麼變成一樣的時候，黑才分開。","<b>資料</b>：<a href=\"https://merriam-webster.com/grammar/the-history-of-ampersand\">Merriam-Webster</a>、<a href=\"https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Z\">大英百科 1911 年版 Z 條</a>、<a href=\"https://natlib.govt.nz/blog/posts/a-hornbook-arrives-in-the-collection\">紐西蘭國家圖書館的 hornbook</a>。龐貝的例子見 <a href=\"https://www.etymonline.com/word/%26\">Etymonline</a>。"]]],rules:[]};
+// the italic & of Cormorant Garamond, cut where its e ends, its t begins, and the stroke they share
+const JOIN=t=>{const g=(c,k)=>`<g clip-path="url(#${c})"><text x="800" y="690" font-family="Cormorant Garamond" font-style="italic" font-weight="700" font-size="820" text-anchor="middle" fill="${k}">&amp;</text></g>`;
+ return `<defs><clipPath id="je"><path d="M0 0 H1600 V900 H0 Z"/></clipPath><clipPath id="jt"><path d="M755 540 L762 455 L812 388 L870 358 L1160 335 V520 H1005 L978 484 L944 468 L915 485 L840 540 Z"/></clipPath><clipPath id="jb"><path d="M800 618 V720 H1030 V530 L980 494 L944 472 L915 488 Z"/></clipPath></defs>${g("je",t.a)}${g("jt",t.b)}${g("jb",t.ink)}`};
+function amp(t){
+ const F=`font-family="Cormorant Garamond"`,W=s=>["",`<div class="slide" style="background:${t.bg}"><svg viewBox="0 0 1600 900" style="width:100%;height:100%" text-rendering="geometricPrecision">${s}</svg></div>`];
+ const tx=(s,x,y,z,o="")=>`<text x="${x}" y="${y}" ${F} font-size="${z}" font-weight="600" fill="${t.ink}" ${o}>${s}</text>`;
+ const M='style="mix-blend-mode:multiply"',it='font-style="italic"';
+ const L="abcdefghijklmnopqrstuvwxyz&".split("").map(c=>c==="&"?"&amp;":c);
+ const row=(a,b,y)=>L.slice(a,b).map((c,i)=>tx(c,230+i*128,y,118,'text-anchor="middle"')).join("");
+ const two=(c,k)=>`<tspan fill="${k}">${c}</tspan>`;
+ return [
+ W(tx("&amp;",800,690,820,'text-anchor="middle"')),
+ W(tx("e",520,640,620,`text-anchor="middle" ${it} fill="${t.a}"`).replace(`fill="${t.ink}" `,"")+tx("t",1110,640,620,`text-anchor="middle" ${it} fill="${t.b}"`).replace(`fill="${t.ink}" `,"")),
+ W(`<g ${M}>${tx("e",730,640,620,`text-anchor="middle" ${it} fill="${t.a}"`).replace(`fill="${t.ink}" `,"")}</g><g ${M}>${tx("t",880,640,620,`text-anchor="middle" ${it} fill="${t.b}"`).replace(`fill="${t.ink}" `,"")}</g>`),
+ W(JOIN(t)),
+ W(tx("Pompeii",150,500,210)+tx("by 79 AD",158,600,68,`fill-opacity=".72"`)),
+ W(tx("&amp;",800,690,820,'text-anchor="middle"')),
+ W(row(0,9,270)+row(9,18,440)+row(18,27,610).replace(/<text x="1254"/,'<text x="1254"')),
+ W(tx("a, per se, a",230,400,170)+tx("i, per se, i",230,600,170)),
+ W(tx("&amp;, per se, and",230,500,170)),
+ W([["and",174],["per",549],["se",892],["and",1120]].map(([w,x])=>tx(w,x,510,210)).join("")),
+ W([["and",333],["per",602],["se",839],["and",961]].map(([w,x],i)=>`<g ${M}>${tx(w,x,510,210).replace(`fill="${t.ink}"`,`fill="${i%2?t.b:t.a}"`)}</g>`).join("")),
+ W(tx("ampersand",800,510,250,'text-anchor="middle"')),
+ W(tx("et",150,390,120,it)+tx("&amp;",960,390,120)+tx("and per se and",150,600,96)+tx("ampersand",960,600,96)+`<g stroke="${t.ink}" stroke-width="3" fill="none"><path d="M790 356 H900 M886 344 L900 356 L886 368 M790 572 H900 M886 560 L900 572 L886 584"/></g>`),
+ W(tx("x",230,560,330)+tx("y",450,560,330)+tx("z",660,560,330)+tx("&amp;",860,560,330))];
 }
-$("tabs").innerHTML=Object.entries(T).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="false"><i style="background:${t.dot}"></i>${t.name}</button>`).join("");
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)render(b.dataset.k)});
-document.addEventListener("click",e=>{const b=e.target.closest("button[data-hex]");if(!b)return;const h=b.dataset.hex;
-  try{navigator.clipboard.writeText(h).then(()=>{b.textContent="已複製";setTimeout(()=>b.textContent="複製",1200)},()=>{b.textContent=h})}catch(_){b.textContent=h}});
-let start="academic";try{const s=localStorage.getItem("palette-theme");if(T[s])start=s}catch(e){}
-render(start);
+/* ---------- The Shipping Forecast: four greys named after visibility, day into night ---------- */
+T.ship={name:"海上預報",bg:"#DDE2E1",good:"#14181A",mod:"#566064",poor:"#98A2A3",vp:"#C6CDCC",night:"#101416",ngood:"#E6EAE9",red:"#E0372B",
+ sw:[["白天的天空","bg"],["能見度良好","good"],["普通","mod"],["不良","poor"],["極差","vp"],["晚上","night"],["燈","red"]],
+ talk:"公開演講：〈The Shipping Forecast〉，深夜，十分鐘，英文。",
+ report:[["",["<b>整場回答</b>：為什麼有人每天晚上念一段海上的天氣？","<b>故事</b>：從看得見的訊號，到看不見的聲音。簡報自己也從白天走到晚上，最後把位子讓給聲音。","<b>顏色的來歷</b>：預報把能見度分成 good、moderate、poor、very poor 四級，這裡用同樣四級當四個灰。黑是港口升起的帆布圓錐，紅是天黑以後的燈。","<b>資料</b>：風暴與警告見 <a href=\"https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/royal-charter\">Met Office</a>；圓錐的方向各家說法不一，這裡依 <a href=\"https://dynamic-rsnz.natlib.govt.nz/newspapers/HBT18620220.2.15\">1862 年的報紙</a>；警告停止與恢復見<a href=\"https://www.rmets.org/sites/default/files/2019-03/hisnews0215.pdf\">皇家氣象學會歷史組</a>；改名見 <a href=\"https://www.irishtimes.com/news/new-gales-expected-in-sea-area-fitzroy-1.341431\">Irish Times</a>。第 12 頁的預報內容是示範，不是某一天的真實預報。"]]],rules:[]};
+function ship(t){
+ const sky=[["#DDE2E1","#CFD6D5"],["#586265","#4E585B"],["#101416","#0B0E10"]];
+ const W=(d,s)=>["",`<div class="slide" style="background:${sky[d][0]}"><svg viewBox="0 0 1600 900" style="width:100%;height:100%"><rect y="660" width="1600" height="240" fill="${sky[d][1]}"/>${s||""}</svg></div>`];
+ const B=s=>["",`<div class="slide" style="background:${t.night}"><svg viewBox="0 0 1600 900" style="width:100%;height:100%">${s}</svg></div>`];
+ const tx=(s,x,y,z,c,w=500)=>`<text x="${x}" y="${y}" font-family="Cabin" font-size="${z}" font-weight="${w}" fill="${c}">${s}</text>`;
+ const mast=(c,w=6)=>`<path d="M1180 662 V92" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+ const cone=(c,up)=>`<path d="${up?"M1180 176 L1266 342 H1094 Z":"M1094 176 H1266 L1180 342 Z"}" fill="${c}"/>`;
+ const g=t.good,n=t.ngood;
+ return [
+ W(0,tx("The Shipping",140,380,128,g)+tx("Forecast",140,510,128,g)),
+ W(0,tx("133 ships",140,440,190,g,600)+tx("25–26 October 1859",148,540,56,t.mod)),
+ W(0,tx("Robert FitzRoy",140,470,150,g)),
+ W(0,mast(g)+cone(g,1)+tx("north",140,400,110,g)),
+ W(0,mast(g)+cone(g,0)+tx("south",140,400,110,g)),
+ W(0,tx("The first warning",140,410,120,g)+tx("February 1861",146,510,56,t.mod)),
+ W(0,mast(g)),
+ W(0,mast(g)+cone(g,1)),
+ W(1,mast("#495356")+cone("#465053",1)),
+ W(2,[[1180,196],[1106,326],[1254,326]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="${t.red}"/>`).join("")),
+ B(tx("1925",140,500,190,n,600)),
+ B(tx("Dogger",140,290,120,n,600)+tx("Southwest 5 to 7",140,450,78,n)+tx("Rain later",140,560,78,n)+tx("Good",140,670,78,n)),
+ B(tx("Good",140,280,120,n)+tx("Moderate",140,430,120,"#98A2A3")+tx("Poor",140,580,120,"#566064")+tx("Very poor",140,730,120,"#2A3134")),
+ B(tx("Finisterre",140,500,150,"#566064")),
+ B(tx("00:48",140,500,150,n)),
+ W(2)];
+}
+const SHIPROOM=i=>i<8?{wall:"#C5CDCC",ink:"#14181A",soft:"#4A5458",line:"#A9B3B3",mark:"#14181A"}:i===8?{wall:"#3F494C",ink:"#E6EAE9",soft:"#B4BDBD",line:"#5B666A",mark:"#E6EAE9"}:{wall:"#080A0B",ink:"#E6EAE9",soft:"#98A2A3",line:"#2A3134",mark:"#E0372B"};
+SPEC.amp=amp;SPEC.ship=ship;
+
+const ORDER=["cyano","amp","academic","icecream","iris","ship"];
+// the room each theme is shown in
+const ROOM={
+ academic:{wall:"#E6E1D4",ink:"#22201C",soft:"#5A564F",line:"#C9C2B2",mark:"#B53A22"},
+ icecream:{wall:"#F3E8CC",ink:"#3B2A25",soft:"#6E5A52",line:"#DCCBA2",mark:"#B23B53"},
+ iris:{wall:"#E9E6F4",ink:"#221B45",soft:"#5F5A82",line:"#CBC6E0",mark:"#E9B10E"},
+ amp:{wall:"#DCE0DD",ink:"#1A272B",soft:"#566367",line:"#BEC6C3",mark:"#F15A3C"},
+ ship:SHIPROOM(0),
+ cyano:{wall:"#12294D",ink:"#F3F0E7",soft:"#A3B8D4",line:"#34558A",mark:"#F3F0E7"}};
+const WHY={
+ amp:["短的公開演講，用英文講","兩種油墨，e 印紅，t 印藍，疊在一起的地方接近黑。整場的黑字都是這個黑；只有講到兩樣東西怎麼變成一樣的時候，它才分開。"],
+ ship:["深夜的公開演講，用英文講","海上預報把能見度分成四級：良好、普通、不良、極差。這裡用同樣的四級當四個灰。白天有黑色的帆布圓錐，天黑以後，只剩紅燈。"],
+ academic:["正式的論文報告、口試","黑字是書，朱字是讀過它的人留下的。名字取自明末的朱墨套印本。圖形照淺絳山水的畫法，先有細細的墨線，再上一層很淡的花青和赭石。"],
+ icecream:["教學、工作坊","一盒拿坡里冰淇淋，巧克力、香草、草莓。草莓用的是冰淇淋的那種粉紅，只留給答案。"],
+ iris:["總覽、願景，或講給一般人聽","深紫的垂瓣，淡紫的花瓣，灰綠的葉。花瓣上有一小撮黃色，是替蜜蜂指路的；在這裡，它替眼睛指路。"],
+ cyano:["公開演講，或燈會暗下來的地方","十九世紀的藍曬。紙塗上藥水，放到太陽底下，照到光的地方變成普魯士藍，被東西擋住的地方留下紙的白。"]};
+const SAY={
+amp:["這個大家都會念。來，念念看。","它其實是兩個字母，e 和 t。et 是拉丁文的「和」。","如果你一整天都要寫這個字，手就懶得離開紙了。","兩個字母就變成一個。e 還在，t 也還在，這一段是它們共用的。","目前知道最早的一個，刻在龐貝的一面牆上。所以最晚是西元七十九年的事。","後來它越寫越整齊，過了一陣子，就沒有人看得出原來是兩個字母。這是故事的前半。","後半是這樣。有很長一段時間，小孩學字母表，z 的後面還有一個。","有些字母本身就是一個字。所以拼字的時候會這樣念：a，per se，a。i，per se，i。per se 的意思是「它自己」。","那最後這一個呢？and，per se，and。","現在請想像一下，每天早上，一整間教室急著出去玩的小孩，念到字母表的最後。","and per se and。andpersand。","Ampersand。","手趕時間，兩個字母變成一個。嘴趕時間，四個字變成一個。","所以以前的字母表，不是停在 z。它停在「和」。"],
+ship:["在座有些人會背，有些人從來沒聽過。都沒有關係。","一八五九年十月，一場風暴，英國沿岸沉了一百三十三艘船，死了大約八百人。","有一位海軍軍官，叫菲茨羅伊。他認為岸上的人本來可以先知道。","所以他讓港口升起這個。黑色的帆布，三英尺高。尖端朝上，大風從北邊來。","尖端朝下，從南邊來。站在船上就看得懂。","第一次警告在一八六一年二月發出。Tyne 的人照樣出海，有人死了。","一八六五年四月底，菲茨羅伊結束了自己的生命。隔年，警告停掉了。很多人寫信來。","後來，警告又恢復了。","不過從一開始就有一個問題。天黑以後，看不見黑色的帆布。","所以晚上改用燈。三盞紅燈，代表那個圓錐。","一九二五年，它進了廣播。從此什麼都不必看了。","順序永遠一樣。風，天氣，能看多遠。","能看多遠，只有四種說法。","一共三十一片海，每次都照同樣的順序念。二〇〇二年，有一片換了名字。它原本叫 Finisterre。","半夜十二點四十八分播出。","普利茅斯。比斯開。特拉法加。菲茨羅伊。索爾。蘭迪。法斯特耐。"],
+academic:["大家好，今天要報告的是午睡。睡二十分鐘和睡六十分鐘，過了一個星期，差別還在嗎？","分成四段。先說為什麼要做這個研究。","睡一整夜對記憶有幫助，這已經很清楚。午睡的研究多半當天就測完了，很少回頭看一個星期以後。","所以我們問兩件事。請先記住「一週後」這三個字，等一下它會一直回來。","接著是方法。","三組人學一樣的字。一組閉眼休息，一組睡二十分鐘，一組睡六十分鐘。最右邊的紅點，是一個星期後沒有預告的測驗。","來看結果。","休息的人記得四成，睡二十分鐘的差別不大，睡六十分鐘的，記得六成三。","把每個人攤開來看。深睡多十分鐘，一週後大約多記得十五個百分點。","最後談為什麼，還有我們不知道什麼。","一個可能的解釋是，深睡的時候，大腦把白天的東西重播一次，慢慢搬到長期儲存的地方。","可是這裡有一件事我們分不開。睡得久的人，也睡得深。到底是哪一個的功勞，這次的設計回答不了。","所以我能說的是，午睡有幫助，而且要睡得夠久。是不是深睡的功勞，要留給下一個實驗。"],
+icecream:["這張圖漲得很兇。先不管它是什麼，等一下我們會回來拆它。","今天只練三個問題。第一個，零在哪裡？","憑直覺就好。覺得差三倍的舉手？覺得差不多的舉手？","差不多。右邊這張從零開始畫，只差百分之二點六。","刻度一壓扁，同樣的線就變陡了。","兩個人一組，一分鐘。這三張，哪一張誠實？","是 B。它從零開始。","第二個問題，單位是什麼？","看總數，A 市多很多。換成每一萬人，就反過來了。","第三個，它在跟什麼比？","成長百分之五十，聽起來很厲害。其實是兩筆變成三筆。","先不要看顏色，加加看。","還記得一開始那張圖嗎？現在換你們來問它。","以後看到任何一張圖，先找這三樣。","回家找一張真的圖，把三個問題問一遍，下次帶來。"],
+iris:["你一定遇過這種塞車：開到最後，前面什麼事也沒有。","二〇〇八年，日本有一群研究者找來二十二台車，請他們在一個圓圈上開。","今天講三件事。第一件，沒有瓶頸也會塞。","大家說好都開三十公里。沒有人做錯什麼，車還是自己擠成一團。","第二件更奇怪，塞車會自己走。","它大約每小時走十五公里，而且是往後走。","看紫色的那一團。車一直往前開，它一直往後退。","第三件，一台車就能改變這件事。","二〇一八年，另一群人也讓車繞圈，只請其中一台開得很平順。走走停停就不見了。","一次急煞，會一路傳到後面。前面留一點距離，它傳到你這裡就停了。","這是當年那群研究者自己的結論。","下次塞車的時候，留一點車距。"],
+cyano:["今天要講的東西，絕大部分我們從來沒有直接看見過。","如果從很遠的地方看太陽系，太陽比地球亮一百億倍。你看不到地球。","看不見行星，那就看它擋住的光。","我們只看一條線，就是星星的亮度。第一件事，它暗了一下。","有東西從星星前面經過，這叫做凌日。","第二件，暗了多少。","木星那麼大，會讓太陽暗百分之一。那地球呢？線就畫在那裡，你看不出來。","不到萬分之一。所以要把望遠鏡送到大氣層外面去量。","第三件，多久暗一次。","同樣的凹陷一再回來。中間隔的，就是它的一年。","不過軌道要剛好側對著我們，才看得到。像地球這樣的，兩百個裡面大約只有一個。","即使這樣，也已經找到六千多顆，其中大約四分之三是靠這個方法。","我們看見它們，是因為它們擋住了光。"]};
+const EN={
+amp:["You all know how to read this. Go on, say it.","It's two letters. E and t. “Et” is Latin for “and”.","Now imagine you have to write it all day long. Your hand stops lifting off the page.","And two letters turn into one. The e is still there. So is the t. And this part here belongs to both of them.","The oldest one we know of was scratched into a wall in Pompeii. So it was there by the year 79.","Then it got neater and neater, until nobody could see the two letters any more. That's the first half of the story.","Here's the other half. For a long time, when children learned the alphabet, there was one more after z.","Some letters are words all by themselves. So when you recited them, you'd say: a, per se, a. I, per se, I. “Per se” just means “by itself”.","And the last one? And, per se, and.","Now picture a whole classroom, every morning, getting to the end of the alphabet and wanting to go outside.","And per se and. Andpersand.","Ampersand.","The hand was in a hurry, and two letters became one. The mouth was in a hurry, and four words became one.","So the alphabet didn't always stop at z. It used to stop at “and”."],
+ship:["Some of you know this by heart. Some of you have never heard of it. Either is fine.","October 1859. One storm, and a hundred and thirty-three ships were lost around Britain. About eight hundred people died.","There was a naval officer called Robert FitzRoy. He thought the people on the coast could have been told.","So he had harbours put this up. Black canvas, three feet high. Point up, a gale from the north.","Point down, from the south. You could read it from a boat.","The first warning went out in February 1861. On the Tyne they sailed anyway, and lives were lost.","At the end of April 1865, FitzRoy took his own life. The next year, the warnings were stopped. People wrote in, a great many of them.","And the warnings came back.","There had always been one problem, though. After dark, you can't see black canvas.","So at night they hung lanterns. Three red ones, for the cone.","In 1925 it went on the radio. After that, you didn't have to see anything.","It always goes in the same order. The wind. The weather. How far you can see.","For how far you can see, there are only four words.","There are thirty-one sea areas, always read in the same order. In 2002, one of them was given a new name. It used to be Finisterre.","It goes out at twelve minutes to one in the morning.","Plymouth. Biscay. Trafalgar. FitzRoy. Sole. Lundy. Fastnet."],
+academic:["Good morning. This is a study about naps. Twenty minutes or sixty: a week later, does it still make a difference?","There are four parts. First, why we did this at all.","We know a full night's sleep helps you remember. But most nap studies test people the same day. Few come back a week later.","So we asked two questions. Hold on to the words in red, “a week later”. They'll keep coming back.","Now, what we did.","Three groups learned the same words. One rested with eyes closed, one slept twenty minutes, one slept sixty. The red dot is a surprise test, a week later.","And what we found.","The resting group kept 41 percent. Twenty minutes of sleep wasn't much different. Sixty minutes: 63 percent.","Here is every person, one dot each. Ten more minutes of deep sleep goes with about fifteen more points of memory.","Last: why this might happen, and what we still don't know.","One possible answer is that in deep sleep the brain replays the day, and slowly moves it into long-term storage.","But there's something we can't pull apart. People who slept longer also slept deeper. Which one did the work? This design can't say.","So here is what I can say. Naps help, if they're long enough. Whether deep sleep gets the credit is for the next experiment."],
+icecream:["That chart is shooting up. Never mind what it shows. We'll come back later and take it apart.","Three questions today. The first one: where is zero?","Just go with your gut. Who says the second bar is three times bigger? Who says they're about the same?","About the same. Draw it from zero, on the right, and the gap is 2.6 percent.","Squash the scale, and the same line turns steep.","Work in pairs, one minute. Which of these three is honest?","It's B. It starts from zero.","Second question: what's the unit?","Which city has the more dangerous roads? In total accidents, City A by far. Per ten thousand people, it flips.","Third: compared to what?","“Orders up 50 percent!” Sounds great. It went from two orders to three.","Don't look at the colours yet. Add up the numbers.","Remember the chart we started with? Your turn to question it.","Whenever you meet a chart, look for these three: the zero, the unit, the comparison.","Find a real chart at home. Ask it all three questions, and bring it next time."],
+iris:["You've been in this traffic jam. You crawl along for ages, get to the front, and there's nothing there.","In 2008, some researchers in Japan asked twenty-two drivers to go round in a circle.","Three things today. First: you don't need a bottleneck to get a jam.","Everyone agreed to hold thirty kilometres an hour. Nobody did anything wrong, and the cars bunched up anyway.","The second is stranger. Jams move.","At about fifteen kilometres an hour. Backwards.","Watch the purple cluster. The cars keep driving forward, and the jam keeps sliding back.","Third: a single car can change all this.","In 2018 another team put cars in a circle, and had just one of them drive smoothly. The stop-and-go disappeared.","One hard brake travels all the way down the line. Leave some room in front of you, and it stops with you.","The researchers put it this way: a bottleneck is only the trigger. It isn't where the jam really comes from.","Next time you're stuck in traffic, leave a little room."],
+cyano:["Almost everything I'll talk about today, no one has ever seen directly.","Look at our solar system from far away, and the Sun is ten billion times brighter than the Earth. You'd never spot us.","If you can't see the planet, look at the light it blocks.","All we need is one line: how bright a star is. The first thing to notice is that it dips.","Something has passed in front of the star. It's called a transit.","Second: how deep is the dip?","A planet the size of Jupiter dims the Sun by one percent. And the Earth? Its line is right there. You can't see the dip.","Less than one part in ten thousand. That's why we put telescopes above the atmosphere.","Third: how often does it dip?","The same dip comes back, again and again. The gap between them is the planet's year.","But the orbit has to be edge-on to us. For a planet like ours, that's about one in two hundred.","Even so, we've found more than six thousand. About three quarters of them were found this way.","We can see them because they get in the way of the light."]};
+// page words that follow the subtitle language
+const UI={zh:{by:"六場演講，由 Claude 製作",prev:"上一頁",next:"下一頁",then:"下一場：",all:"整場",report:"設計報告",made:'這些投影片由 Claude 用 <a href="https://github.com/yzs-0830/eye-and-hand">eye-and-hand</a> 裡的 skill 做成。朱墨本與冰淇淋的題目和數字是虛構的；其他四場的事實有出處，寫在設計報告裡。有兩場是用英文講的，底下的中文是字幕。',copied:"已複製",q:["「","」"]},
+ en:{by:"Six talks, made by Claude",prev:"Back",next:"Next",then:"Next talk: ",all:"The whole talk",report:"Design report (in Chinese)",made:'Claude made these slides with the skills in <a href="https://github.com/yzs-0830/eye-and-hand">eye-and-hand</a>. The studies and figures in Vermilion and Ink and in Ice Cream are invented; the facts in the other four are real, with sources in the design reports. Four of the talks are in Chinese and two are in English; the line under each slide is what the speaker says, subtitled when it needs to be.',copied:"Copied",q:["“","”"]}};
+const NAME={amp:"&",ship:"The Shipping Forecast",academic:"Vermilion and Ink",icecream:"Ice Cream",iris:"Iris",cyano:"Cyanotype"};
+const WHYEN={
+ amp:["For a short public talk, in English","Two inks. The e is printed in red, the t in blue, and where they overlap you get something close to black. All the black here is that black. It only comes apart when the talk is about two things turning into one."],
+ ship:["For a public talk late at night, in English","The forecast has four words for how far you can see: good, moderate, poor, very poor. Those are the four greys. By day there is a cone of black canvas. After dark, only red lamps."],
+ academic:["For formal papers and thesis defences","Black is the book. Red is what its readers left behind. The name comes from books printed in two colours in the late Ming, and the figures follow an old way of painting landscapes: a fine ink line, then a pale wash of indigo and ochre."],
+ icecream:["For teaching and workshops","A box of Neapolitan: chocolate, vanilla, strawberry. The strawberry is the pink of the ice cream, and it is saved for answers."],
+ iris:["For overviews, and for talking to anyone","Deep violet, pale petals, grey-green leaves. On the flower, a small tuft of yellow shows bees the way in. Here it does the same for your eyes."],
+ cyano:["For public talks, and rooms where the lights go down","A cyanotype, from the nineteenth century. Coat paper with chemicals and leave it in the sun: where light lands it turns Prussian blue, and where something blocks the light the paper stays white."]};
+const COLEN={amp:["Paper","First ink: e","Second ink: t","Both inks together","Notes"],ship:["Daylight","Good","Moderate","Poor","Very poor","Night","Lamp"],academic:["Paper","Ink","Vermilion","Indigo","Indigo wash","Ochre","Pale ochre, line","Pale ochre, fill","Ink grey"],icecream:["Milk","Cocoa, text","Strawberry, text","Strawberry, fill","Chocolate","Vanilla"],iris:["White","Iris ink, text","Deep violet","Pale petal","Leaf","Beard yellow"],cyano:["Prussian blue","Paper white","Pale blue, text","Half exposed","Faded"]};
+let L="zh";try{L=localStorage.getItem("sub")||(/^zh/i.test(navigator.language)?"zh":"en")}catch(e){L=/^zh/i.test(navigator.language)?"zh":"en"}
+{const u=new URLSearchParams(location.search).get("sub");if(u==="en"||u==="zh")L=u}
+const lum=h=>{const n=[1,3,5].map(i=>{let c=parseInt(h.slice(i,i+2),16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4});return .2126*n[0]+.7152*n[1]+.0722*n[2]};
+const $=id=>document.getElementById(id),DECK={};
+let k="cyano",i=0;
+const nm=x=>L==="en"?NAME[x]:T[x].name;
+const say=()=>{const [a,b]=UI[L].q,v=(L==="en"?EN:SAY)[k][i];$("say").lang=L==="en"?"en":"zh-Hant";const In={"「":"『","」":"』","“":"‘","”":"’"};$("say").textContent=a+v.replace(/[「」“”]/g,c=>In[c])+b};
+const deck=x=>DECK[x]||(DECK[x]=SPEC[x](T[x]).map(([c,s])=>s));
+function page(n,keep){const d=deck(k);i=Math.max(0,Math.min(d.length-1,n));
+ paint();$("stage").innerHTML=d[i];say();$("n").textContent=`${i+1} / ${d.length}`;
+ $("prev").disabled=i===0;
+ const last=i===d.length-1;$("next").textContent=last?UI[L].then+nm(ORDER[(ORDER.indexOf(k)+1)%ORDER.length]):UI[L].next;
+ try{history.replaceState(null,"",`#${k}-${i+1}`)}catch(e){}}
+const paint=()=>{const r=k==="ship"?SHIPROOM(i):ROOM[k],st=document.documentElement.style;for(const v in r)st.setProperty("--"+v,r[v])};
+function room(x,n){k=x;const t=T[x];
+ $("nav").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===x));
+ const w=(L==="en"?WHYEN:WHY)[x];$("name").textContent=nm(x);$("use").textContent=w[0];$("src").textContent=w[1];
+ $("cols").innerHTML=t.sw.map(([z,c],j)=>{const h=t[c],a=L==="en"?COLEN[x][j]:z;return `<button type="button" data-hex="${h}" style="background:${h};color:${lum(h)>.3?"#1E1D1B":"#FBFAF6"}" aria-label="${a} ${h}"><span>${a}</span><span>${h}</span></button>`}).join("");
+ $("all").innerHTML=deck(x).map((s,j)=>`<button type="button" data-i="${j}" aria-label="${j+1}">${s}</button>`).join("");
+ $("full").innerHTML=[`<p>${t.talk}</p>`,...t.report.flatMap(([h,ps])=>ps.map(p=>`<p>${p}</p>`)),...t.rules.map(p=>`<p>${p}</p>`)].join("");
+ page(n||0)}
+const fwd=()=>{if(i<deck(k).length-1)page(i+1);else room(ORDER[(ORDER.indexOf(k)+1)%ORDER.length])};
+const words=()=>{document.documentElement.dataset.sub=L;document.documentElement.lang=L==="en"?"en":"zh-Hant";
+ $("nav").innerHTML=ORDER.map(x=>`<button type="button" data-k="${x}" aria-pressed="false">${nm(x)}</button>`).join("");
+ $("by").textContent=UI[L].by;$("prev").textContent=UI[L].prev;$("allh").textContent=UI[L].all;$("sum").textContent=UI[L].report;$("made").innerHTML=UI[L].made;$("stage").setAttribute("aria-label",UI[L].next);
+ $("sub").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L))};
+words();
+$("sub").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;L=b.dataset.l;try{localStorage.setItem("sub",L)}catch(_){}words();room(k,i)};
+$("nav").onclick=e=>{const b=e.target.closest("[data-k]");if(b)room(b.dataset.k)};
+$("next").onclick=fwd;$("prev").onclick=()=>page(i-1);
+let sx=null,moved=false;
+$("stage").onpointerdown=e=>{sx=e.clientX;moved=false};
+$("stage").onpointerup=e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){moved=true;d<0?fwd():page(i-1)}};
+$("stage").onpointercancel=()=>{sx=null};
+$("stage").onclick=e=>{if(moved){moved=false;return}const r=$("stage").getBoundingClientRect();e.clientX-r.left<r.width*.25?page(i-1):fwd()};
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==="ArrowRight"){e.preventDefault();fwd()}else if(e.key==="ArrowLeft"){e.preventDefault();page(i-1)}});
+$("all").onclick=e=>{const b=e.target.closest("[data-i]");if(b){page(+b.dataset.i);scrollTo({top:0})}};
+$("cols").onclick=e=>{const b=e.target.closest("[data-hex]");if(!b)return;const s=b.lastElementChild,h=b.dataset.hex;try{navigator.clipboard.writeText(h).then(()=>{s.textContent=UI[L].copied;setTimeout(()=>s.textContent=h,1200)},()=>{})}catch(_){}};
+const m=location.hash.match(/^#(\w+)-(\d+)$/);
+m&&T[m[1]]?room(m[1],m[2]-1):room("cyano");
+window.__check=()=>ORDER.map(x=>[x,deck(x).length,SAY[x].length,EN[x].length,T[x].sw.length-COLEN[x].length]);
 }
 </script>
 </body>
